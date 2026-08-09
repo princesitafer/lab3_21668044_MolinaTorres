@@ -7,7 +7,7 @@ public class Jugador_FernandaMolina_21668044 {
     private CartaEnJuego_FernandaMolina_21668044 activo;
     private final List<CartaEnJuego_FernandaMolina_21668044> banca;
     private final List<Carta_FernandaMolina_21668044> mano;
-    //private final Mazo_FernandaMolina_21668044 mazo;
+    private final Mazo_FernandaMolina_21668044 mazo;
     private final List<Carta_FernandaMolina_21668044> premios;
     private final List<Carta_FernandaMolina_21668044> descarte;
 }

@@ -84,7 +84,6 @@ public class CartaEnJuego_FernandaMolina_21668044 {
                 }
             }
         }
-
         int totalRequerido = 0;
         for (Ataque_FernandaMolina_21668044.Costo par : costo) { totalRequerido += par.getCantidad();}
         return energias.size() >= totalRequerido;

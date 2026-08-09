@@ -1,6 +1,7 @@
 public abstract class Carta_FernandaMolina_21668044 {
 //atributos
-    private static int id = 0;
+    private static int contadorid = 0;
+    private final int id;
     private final String expansion;
     private final int numero;
     private final String nombre;
@@ -10,11 +11,10 @@ public abstract class Carta_FernandaMolina_21668044 {
         this.expansion = expansion;
         this.numero = numero;
         this.nombre = nombre;
-        this.id = id++;
+        this.id = contadorid++;
     }
 
     //getters
-
     public String getExpansion() {
         return expansion;
     }
