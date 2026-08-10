@@ -31,5 +31,26 @@ public class Jugador_FernandaMolina_21668044 {
     public List<Carta_FernandaMolina_21668044> getMano() { return mano; }
 
     public Mazo_FernandaMolina_21668044 getMazo() { return mazo; }
+
+    public List<Carta_FernandaMolina_21668044> getPremios() { return premios; }
+
+    public List<Carta_FernandaMolina_21668044> getDescarte() { return descarte;}
+
+    //setters
+    public void setActivo(CartaEnJuego_FernandaMolina_21668044 nuevoActivo) { activo = nuevoActivo; }
+
+    public boolean agregarABanca(CartaEnJuego_FernandaMolina_21668044 pokemon) {
+        if (banca.size() >= MAX_BANCA) {
+            return false; } // si no es posible, retorna falso
+
+        banca.add(pokemon);return true;}
+
+    public void quitarDeBanca(CartaEnJuego_FernandaMolina_21668044 pokemon) { banca.remove(pokemon); }
+
+    public void agregarAMano(Carta_FernandaMolina_21668044 carta) { mano.add(carta); }
+
+    public void agregarAMano(List<Carta_FernandaMolina_21668044> cartas) { mano.addAll(cartas); }
+
+    public void quitarDeMano(Carta_FernandaMolina_21668044 carta) { mano.remove(carta);}
 }
 
