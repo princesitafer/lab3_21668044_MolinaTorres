@@ -10,5 +10,26 @@ public class Jugador_FernandaMolina_21668044 {
     private final Mazo_FernandaMolina_21668044 mazo;
     private final List<Carta_FernandaMolina_21668044> premios;
     private final List<Carta_FernandaMolina_21668044> descarte;
+
+    //constructor
+    public Jugador_FernandaMolina_21668044(String nombre, List<Carta_FernandaMolina_21668044> mano,  Mazo_FernandaMolina_21668044 mazo, List<Carta_FernandaMolina_21668044> premios) {
+        this.nombre = nombre;
+        this.activo = null;
+        this.banca = new ArrayList<>();
+        this.mano = new ArrayList<>(mano);
+        this.mazo = mazo;
+        this.premios = new ArrayList<>(premios);
+        this.descarte = new ArrayList<>();
+    }
+    //getters
+    public String getNombre() { return nombre; }
+
+    public CartaEnJuego_FernandaMolina_21668044 getActivo() { return activo; }
+
+    public List<CartaEnJuego_FernandaMolina_21668044> getBanca() { return banca; }
+
+    public List<Carta_FernandaMolina_21668044> getMano() { return mano; }
+
+    public Mazo_FernandaMolina_21668044 getMazo() { return mazo; }
 }
 
