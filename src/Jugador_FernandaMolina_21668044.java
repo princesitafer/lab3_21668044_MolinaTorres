@@ -52,5 +52,15 @@ public class Jugador_FernandaMolina_21668044 {
     public void agregarAMano(List<Carta_FernandaMolina_21668044> cartas) { mano.addAll(cartas); }
 
     public void quitarDeMano(Carta_FernandaMolina_21668044 carta) { mano.remove(carta);}
+
+    //toma n cantidad de premios (depende de si es ex o no)
+    public void tomarPremios(int cantidad) {
+        int n = Math.min(cantidad, premios.size());
+        List<Carta_FernandaMolina_21668044> tomadas = new ArrayList<>(premios.subList(0, n));
+        premios.subList(0, n).clear();
+        mano.addAll(tomadas); }
+
+    public void agregarADescarte(Carta_FernandaMolina_21668044 carta) {descarte.add(carta); }
+    public void agregarADescarte(List<Carta_FernandaMolina_21668044> cartas) {descarte.addAll(cartas);}
 }
 
