@@ -6,6 +6,7 @@ public class Main {
 
     private static final Scanner sc = new Scanner(System.in);
     private static final List<Carta_FernandaMolina_21668044> catalogoCartas = new ArrayList<>();
+    private static final List<Ataque_FernandaMolina_21668044> catalogoAtaques = new ArrayList<>();
 
     public static void main(String[] args) {
         boolean salir = false;
@@ -70,6 +71,23 @@ public class Main {
 
 
     private static void crearAtaque() {
+            String nombre = leerTexto("Nombre del ataque: ");
+            String descripcion = leerTexto("Desc: ");
+            int dano = leerEntero("Dano: ");
+
+            List<Ataque_FernandaMolina_21668044.Costo> costo = new ArrayList<>();
+            int cantidadPares = leerEntero("costo (cantidad, tipoEnergia): ");
+            for (int i = 0; i < cantidadPares; i++) {
+
+                int cantidad = leerEntero("  cantidad: ");
+                String tipoEnergia = leerTexto("  tipo de energia: ");
+                costo.add(new Ataque_FernandaMolina_21668044.Costo(cantidad, tipoEnergia));
+            }
+            Efecto_FernandaMolina_21668044 efecto = new EfectoNoefect_FernandaMolina_21668044();
+            Ataque_FernandaMolina_21668044 ataque =
+                    new Ataque_FernandaMolina_21668044(costo, nombre, descripcion, dano, efecto);
+            catalogoAtaques.add(ataque);
+            System.out.println("ataque creado con id " + ataque.getId());
     }
 
     private static void crearCartaPokemon() {
@@ -85,12 +103,23 @@ public class Main {
     }
 
 
-    private static void listCatalogo() { listarCartas();}
+    private static void listCatalogo() { listarCartas(); listarAtaques();}
 
     private static void listarCartas() {
         System.out.println("---cartas creadas---");
         for (Carta_FernandaMolina_21668044 carta : catalogoCartas) {
             System.out.println(carta.getId() + " - " + carta); } }
+
+    private static void listarAtaques() {
+        System.out.println("---ataques creadas ---");
+        for (Ataque_FernandaMolina_21668044 ataque : catalogoAtaques) {
+            System.out.println(ataque.getId() + " - " + ataque); } }
+
+
+    private static Ataque_FernandaMolina_21668044 buscarAtaquePorId(int id) {
+        for (Ataque_FernandaMolina_21668044 ataque : catalogoAtaques) {
+            if (ataque.getId() == id) {
+                return ataque; }} return null;}
 
     //leer entrada
     private static int leerEntero(String mensaje) {
@@ -105,4 +134,16 @@ public class Main {
 
     private static String leerTexto(String mensaje) {
         System.out.print(mensaje);
-        return sc.nextLine().trim();}}
+        return sc.nextLine().trim();}
+
+    //caso en que el texto puede ser vacio (el pokemon no tiene habilidad.. etc)
+    private static String leerTextoOVacio(String mensaje) {
+        String texto = leerTexto(mensaje);
+        return texto.isEmpty() ? null : texto;
+    }
+
+    //caso de si o no || s/n
+    private static boolean leerBool(String mensaje) {
+        String texto = leerTexto(mensaje).toLowerCase();
+        return texto.equals("s") || texto.equals("si"); //caso de verdadero
+    }}
