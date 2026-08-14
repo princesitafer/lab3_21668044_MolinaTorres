@@ -91,6 +91,39 @@ public class Main {
     }
 
     private static void crearCartaPokemon() {
+        String expansion = leerTexto("Expansion: ");
+        int numero = leerEntero("Numero: ");
+        String nombre = leerTexto("Nombre: ");
+        String evolucionaDe = leerTextoOVacio("evolucion de: ");
+        int ps = leerEntero("PS: ");
+        String tipo = leerTexto("Tipo: ");
+        String debilidad = leerTextoOVacio("Debilidad: ");
+        String resistencia = leerTextoOVacio("Resistencia: ");
+        int costoRetirada = leerEntero("Costo de retirada: ");
+        boolean esEX = leerBool("Es EX (s/n): ");
+
+        listarAtaques();
+        int idHabilidad = leerEntero("id de la habilidad (-1 si no tiene): ");
+        Ataque_FernandaMolina_21668044 habilidad = idHabilidad == -1 ? null : buscarAtaquePorId(idHabilidad);
+
+        int maxAtaques = habilidad == null ? 3 : 2;
+        List<Ataque_FernandaMolina_21668044> ataques = new ArrayList<>();
+
+        int cantidadAtaques = leerEntero("cuantos ataques tiene? (maximo " + maxAtaques + "): ");
+        for (int i = 0; i < cantidadAtaques && i < maxAtaques; i++) {
+            int idAtaque = leerEntero(" id del ataque: ");
+            Ataque_FernandaMolina_21668044 ataque = buscarAtaquePorId(idAtaque);
+            if (ataque != null) {
+                ataques.add(ataque);
+            } else {
+                System.out.println("error");
+            }
+        }
+
+        CartaPokemon_FernandaMolina_21668044 carta = new CartaPokemon_FernandaMolina_21668044(
+                expansion, numero, nombre, evolucionaDe, ps, tipo, debilidad, resistencia, costoRetirada, esEX, habilidad, ataques);
+        catalogoCartas.add(carta);
+        System.out.println("carta pokemon creada con id " + carta.getId());
     }
 
     private static void crearCartaEntrenador() {
