@@ -127,10 +127,30 @@ public class Main {
     }
 
     private static void crearCartaEntrenador() {
+        String expansion = leerTexto("expansion: ");
+        int numero = leerEntero("num: ");
+        String nombre = leerTexto("nombre: ");
+        String tipo = leerTexto("tipo (objeto o entrenador): ");
+        String texto = leerTextoOVacio("desc: ");
+
+        Efecto_FernandaMolina_21668044 efecto = new EfectoNoefect_FernandaMolina_21668044();
+        CartaEntrenador_FernandaMolina_21668044 carta = new CartaEntrenador_FernandaMolina_21668044(expansion, numero, nombre, tipo, texto, efecto);
+        catalogoCartas.add(carta);
+        System.out.println("carta entrenador creada con id " + carta.getId());
     }
 
     private static void crearMazo() {
-    }
+        List<Carta_FernandaMolina_21668044> cartasMazo = new ArrayList<>();
+        System.out.println("arme el mazo agregando cartas por id (deben ser 60 cartas).");
+        boolean terminado = false;
+        while (!terminado) {
+            listarCartas();
+            int id = leerEntero("id de carta (-1 para terminar): ");
+            if (id == -1) {
+                terminado = true;
+                break;
+            }
+    }}
 
     private static void barajarMazo() {
     }
