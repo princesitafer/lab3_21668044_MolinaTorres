@@ -7,6 +7,7 @@ public class Main {
     private static final Scanner sc = new Scanner(System.in);
     private static final List<Carta_FernandaMolina_21668044> catalogoCartas = new ArrayList<>();
     private static final List<Ataque_FernandaMolina_21668044> catalogoAtaques = new ArrayList<>();
+    private static final List<Mazo_FernandaMolina_21668044> catalogoMazos = new ArrayList<>();
 
     public static void main(String[] args) {
         boolean salir = false;
@@ -150,13 +151,34 @@ public class Main {
                 terminado = true;
                 break;
             }
-    }}
+        Carta_FernandaMolina_21668044 carta = buscarCartaPorId(id);
+        if (carta == null) {
+            System.out.println("no existe una carta con ese id.");
+            continue;
+        }
+        int cantidad = leerEntero("cuantas copias agregar?: ");
+        for (int i = 0; i < cantidad; i++) {
+            cartasMazo.add(carta); }
+        System.out.println("construyendo mazo: " + cartasMazo.size() + "/60 cartas.");}
+
+    Mazo_FernandaMolina_21668044 mazo = Mazo_FernandaMolina_21668044.crear(cartasMazo);
+        if(mazo ==null) {
+            System.out.println("mazo invalido, no es posible crearlo");
+            return;}
+            catalogoMazos.add(mazo);
+            System.out.println("mazo creado con id "+mazo.getId());}
 
     private static void barajarMazo() {
+        listarMazos();
+        int id = leerEntero("id del mazo a barajar: ");
+        Mazo_FernandaMolina_21668044 mazo = buscarMazoPorId(id);
+        if (mazo == null) {
+            System.out.println("no existe un mazo id:" + id );return;}
+        mazo.barajar();
+        System.out.println("mazo " + id + " barajado.");
     }
 
-
-    private static void listCatalogo() { listarCartas(); listarAtaques();}
+    private static void listCatalogo() { listarCartas(); listarAtaques(); listarMazos();}
 
     private static void listarCartas() {
         System.out.println("---cartas creadas---");
@@ -168,11 +190,25 @@ public class Main {
         for (Ataque_FernandaMolina_21668044 ataque : catalogoAtaques) {
             System.out.println(ataque.getId() + " - " + ataque); } }
 
+    private static void listarMazos() {
+        System.out.println("---mazos creados---");
+        for (Mazo_FernandaMolina_21668044 mazo : catalogoMazos) {
+            System.out.println(mazo.getId() + " - " + mazo.tamano() + " cartas"); } }
 
     private static Ataque_FernandaMolina_21668044 buscarAtaquePorId(int id) {
         for (Ataque_FernandaMolina_21668044 ataque : catalogoAtaques) {
             if (ataque.getId() == id) {
                 return ataque; }} return null;}
+
+    private static Carta_FernandaMolina_21668044 buscarCartaPorId(int id) {
+        for (Carta_FernandaMolina_21668044 carta : catalogoCartas) {
+            if (carta.getId() == id) {
+                return carta; }} return null; }
+
+    private static Mazo_FernandaMolina_21668044 buscarMazoPorId(int id) {
+        for (Mazo_FernandaMolina_21668044 mazo : catalogoMazos) {
+            if (mazo.getId() == id) {
+                return mazo; }} return null; }
 
     //leer entrada
     private static int leerEntero(String mensaje) {
