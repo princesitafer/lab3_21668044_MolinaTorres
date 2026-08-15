@@ -1,5 +1,7 @@
 import java.util.List;
 import java.util.Random;
+import java.util.Map;
+import java.util.HashMap;
 
 public class Juego_FernandaMolina_21668044 {
 
@@ -75,4 +77,92 @@ public class Juego_FernandaMolina_21668044 {
             if (carta instanceof CartaPokemon_FernandaMolina_21668044) {
                 CartaPokemon_FernandaMolina_21668044 pokemon = (CartaPokemon_FernandaMolina_21668044) carta;
                 if (pokemon.esBasico()) {return true; }}}
-        return false; }}
+        return false; }
+
+    public String mostrarJuego() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("------------------------\n");
+        sb.append("¡¡¡ES TURNO DE ").append(jugadorActual.getNombre()).append("!!!!\n\n");
+        sb.append(formatearJugador(jugador1, jugador1 == jugadorActual));
+        sb.append(formatearJugador(jugador2, jugador2 == jugadorActual));
+        sb.append("------------------------");
+        return sb.toString();
+    }
+
+    private static String formatearJugador(Jugador_FernandaMolina_21668044 jugador, boolean esTurnoActual) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("--- ").append(jugador.getNombre()).append(" ---\n");
+
+        sb.append("activo: ").append(formatearPokemonEnJuego(jugador.getActivo())).append("\n");
+
+        sb.append("banca:");
+        if (jugador.getBanca().isEmpty()) {
+            sb.append(" vacia");
+        } else {
+            for (CartaEnJuego_FernandaMolina_21668044 pokemon : jugador.getBanca()) {
+                sb.append("\n  - ").append(formatearPokemonEnJuego(pokemon));}}
+        sb.append("\n");
+
+        sb.append("mano: ");
+        if (esTurnoActual) {
+            List<Carta_FernandaMolina_21668044> mano = jugador.getMano();
+            if (mano.isEmpty()) {
+                sb.append("vacia");
+            } else {
+                for (int i = 0; i < mano.size(); i++) {
+                    if (i > 0) {
+                        sb.append(", ");} sb.append(mano.get(i).getNombre());}}
+
+        } else {
+            sb.append(jugador.getMano().size()).append(" cartas");
+        }
+        sb.append("\n");
+
+        sb.append("premios: ").append(jugador.getPremios().size()).append("\n");
+        sb.append("mazo: ").append(jugador.getMazo().tamano()).append(" cartas\n");
+
+        sb.append("descarte:");
+        if (jugador.getDescarte().isEmpty()) {
+            sb.append(" vacio");
+        } else {
+            for (Carta_FernandaMolina_21668044 carta : jugador.getDescarte()) {
+                sb.append(" ").append(carta.getNombre());}}
+
+        sb.append("\n\n");
+        return sb.toString();
+    }
+
+    private static String formatearPokemonEnJuego(CartaEnJuego_FernandaMolina_21668044 pokemon) {
+        if (pokemon == null) {
+            return "ninguno";}
+
+        CartaPokemon_FernandaMolina_21668044 carta = pokemon.getCarta();
+        String etapa = carta.esBasico() ? "basico" : "evolucion";
+        String debilidad = carta.getDebilidad() == null ? "ninguna" : carta.getDebilidad();
+        String resistencia = carta.getResistencia() == null ? "ninguna" : carta.getResistencia();
+
+        Map<String, Integer> conteoEnergias = new HashMap<>();
+        for (CartaEnergia_FernandaMolina_21668044 energia : pokemon.getEnergias()) {
+            conteoEnergias.merge(energia.getNombre(), 1, Integer::sum);
+        }
+        StringBuilder energiasStr = new StringBuilder();
+        for (Map.Entry<String, Integer> entrada : conteoEnergias.entrySet()) {
+            if (energiasStr.length() > 0) {
+                energiasStr.append(", ");
+            }
+            energiasStr.append(entrada.getKey()).append(" x").append(entrada.getValue());
+        }
+        if (energiasStr.length() == 0) {
+            energiasStr.append("ninguna");
+        }
+
+        return carta.getNombre() + " [" + carta.getTipo() + " | " + etapa + "] - PS: "
+                + pokemon.getPsActual() + "/" + carta.getPs()
+                + " | debilidad: " + debilidad
+                + " | debilidad: " + debilidad
+                + " | resistencia: " + resistencia
+                + " | energias: " + energiasStr
+                + " | dano: " + pokemon.getDanoAcumulado()
+                + " | estado: " + pokemon.getEstado();
+    }
+}

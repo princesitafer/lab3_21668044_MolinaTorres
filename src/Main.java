@@ -37,17 +37,30 @@ public class Main {
                 case 7:
                     listCatalogo();
                     break;
+                case 8:
+                    iniciarJuego();
+                    break;
+                case 9:
+                    mostrarJuego();
+                    break;
+               // case 10: JUEGO CON MAZOS YA HECHOS
+                   // iniciarJuegoDemo();
+               //     break;
                 case 0:
                     salir = true;
                     break;
                 default:
                     System.out.println("error");
+                    if (juegoActual == null) {
+                        mostrarMenu();}
             }
         }
         System.out.println("bye bye");
     }
 
     private static void mostrarMenu() {
+        if (juegoActual != null) {
+            return;}
         System.out.println();
         System.out.println("--------POKEMON TCG-----------");
         System.out.println("1. Crear carta energia        ");
@@ -57,14 +70,15 @@ public class Main {
         System.out.println("5. Crear mazo                 ");
         System.out.println("6. barajar mazo               ");
         System.out.println("7. ver catalogo (cartas/ataques/mazos)");
+        System.out.println("8. iniciar juego              ");
+        System.out.println("9. mostrar juego              ");
         System.out.println("0. salir");
     }
-
 
     private static void crearCartaEnergia() {
         String expansion = leerTexto("expansion: ");
         int numero = leerEntero("numero: ");
-        String nombre = leerTexto("tipo de energia:");
+        String nombre = leerTipoEnergia("tipo de energia:");
         CartaEnergia_FernandaMolina_21668044 carta =
                 new CartaEnergia_FernandaMolina_21668044(expansion, numero, nombre);
         catalogoCartas.add(carta);
@@ -78,11 +92,11 @@ public class Main {
             int dano = leerEntero("Dano: ");
 
             List<Ataque_FernandaMolina_21668044.Costo> costo = new ArrayList<>();
-            int cantidadPares = leerEntero("costo (cantidad, tipoEnergia): ");
+            int cantidadPares = leerEntero("costo (1 si tiene): ");
             for (int i = 0; i < cantidadPares; i++) {
 
                 int cantidad = leerEntero("  cantidad: ");
-                String tipoEnergia = leerTexto("  tipo de energia: ");
+                String tipoEnergia = leerTipoCosto("  tipo de energia: ");
                 costo.add(new Ataque_FernandaMolina_21668044.Costo(cantidad, tipoEnergia));
             }
             Efecto_FernandaMolina_21668044 efecto = new EfectoNoefect_FernandaMolina_21668044();
@@ -98,9 +112,9 @@ public class Main {
         String nombre = leerTexto("Nombre: ");
         String evolucionaDe = leerTextoOVacio("evolucion de: ");
         int ps = leerEntero("PS: ");
-        String tipo = leerTexto("Tipo: ");
-        String debilidad = leerTextoOVacio("Debilidad: ");
-        String resistencia = leerTextoOVacio("Resistencia: ");
+        String tipo = leerTipoEnergia("Tipo: ");
+        String debilidad = leerTipoEnergiaopc("Debilidad: ");
+        String resistencia = leerTipoEnergiaopc("Resistencia: ");
         int costoRetirada = leerEntero("Costo de retirada: ");
         boolean esEX = leerBool("Es EX (s/n): ");
 
@@ -189,7 +203,7 @@ public class Main {
     private static void listarAtaques() {
         System.out.println("---ataques creadas ---");
         for (Ataque_FernandaMolina_21668044 ataque : catalogoAtaques) {
-            System.out.println(ataque.getId() + " - " + ataque); } }
+            System.out.println(ataque.getId() + " - " + ataque + ataque.getCosto()); } }
 
     private static void listarMazos() {
         System.out.println("---mazos creados---");
@@ -238,6 +252,48 @@ public class Main {
         return texto.equals("s") || texto.equals("si"); //caso de verdadero
     }
 
+    private static String leerTipoEnergia(String mensaje) {
+        TipoEnergia_FernandaMolina_21668044[] tipos = TipoEnergia_FernandaMolina_21668044.values();
+        System.out.println(mensaje);
+        for (int i = 0; i < tipos.length; i++) {
+            System.out.println(i + " - " + tipos[i]);}
+
+        int opcion = leerEntero("elige un tipo: ");
+        if (opcion < 0 || opcion >= tipos.length) {
+            System.out.println("error, se uso " + tipos[0]);
+            return tipos[0].toString();
+        }
+        return tipos[opcion].toString();
+    }
+
+    //caso de que no tenga tipo de debilida y/o resistencia
+    private static String leerTipoEnergiaopc(String mensaje) {
+        TipoEnergia_FernandaMolina_21668044[] tipos = TipoEnergia_FernandaMolina_21668044.values();
+        System.out.println(mensaje + " (-1 si no tiene)");
+        for (int i = 0; i < tipos.length; i++) {
+            System.out.println(i + " - " + tipos[i]);
+        }
+        int opcion = leerEntero("elige un tipo (-1 si no tiene): ");
+        if (opcion < 0 || opcion >= tipos.length) {
+            return null;}
+        return tipos[opcion].toString();}
+
+    //para costos de un ataque
+    private static String leerTipoCosto(String mensaje) {
+        TipoEnergia_FernandaMolina_21668044[] tipos = TipoEnergia_FernandaMolina_21668044.values();
+        System.out.println(mensaje);
+        for (int i = 0; i < tipos.length; i++) {
+            System.out.println(i + ": " + tipos[i]);}
+
+        System.out.println(tipos.length + ": Incolora");
+        int opcion = leerEntero("elige un tipo: ");
+
+        if (opcion == tipos.length) {return "Incolora";}
+
+        if (opcion < 0 || opcion >= tipos.length) {
+            System.out.println("error, se uso Incolora");
+            return "Incolora";} return tipos[opcion].toString();}
+
 //Iniciar juego
     private static void iniciarJuego() {
         listarMazos();
@@ -255,5 +311,5 @@ public class Main {
         if (juegoActual == null) {
             System.out.println("no hay un juego iniciado");
             return;}
-        //System.out.println(juegoActual.mostrarJuego());
+        System.out.println(juegoActual.mostrarJuego());
         }}

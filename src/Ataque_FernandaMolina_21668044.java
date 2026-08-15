@@ -64,5 +64,7 @@ public class Ataque_FernandaMolina_21668044 {
         public String getTipoEnergia() {
             return tipoEnergia;
         }
-    }
+        @Override
+        public String toString() {
+            return cantidad + " " + tipoEnergia;}}
 }
