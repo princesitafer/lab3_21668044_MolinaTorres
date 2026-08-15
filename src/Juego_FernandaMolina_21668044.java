@@ -60,14 +60,19 @@ public class Juego_FernandaMolina_21668044 {
 
     private static Jugador_FernandaMolina_21668044 prepararJugador(String nombre, Mazo_FernandaMolina_21668044 mazo) {
         List<Carta_FernandaMolina_21668044> mano;
-        do {mazo.barajar();
-            mano = mazo.robar(7);}
-          //  if (!tienePokemonBasico(mano)) {
-          //      mazo.devolverCartas(mano);}}
+        do {
+            mazo.barajar();
+            mano = mazo.robar(7);
+        if (!tienePokemonBasico(mano)) {
+            mazo.devolverCartas(mano); }}
 
-            //    while (!tienePokemonBasico(mano));
-            //   List<Carta_FernandaMolina_21668044> premios = mazo.robar(6);
-            //   return new Jugador_FernandaMolina_21668044(nombre, mano, mazo, premios);}
-
-   // private static boolean tienePokemonBasico(List<Carta_FernandaMolina_21668044> cartas) {}
-}}
+        while (!tienePokemonBasico(mano)) ;
+        List<Carta_FernandaMolina_21668044> premios = mazo.robar(6);
+        return new Jugador_FernandaMolina_21668044(nombre, mano, mazo, premios);
+    }
+    private static boolean tienePokemonBasico(List<Carta_FernandaMolina_21668044> cartas) {
+        for (Carta_FernandaMolina_21668044 carta : cartas) {
+            if (carta instanceof CartaPokemon_FernandaMolina_21668044) {
+                CartaPokemon_FernandaMolina_21668044 pokemon = (CartaPokemon_FernandaMolina_21668044) carta;
+                if (pokemon.esBasico()) {return true; }}}
+        return false; }}

@@ -57,6 +57,10 @@ public class Mazo_FernandaMolina_21668044 {
         List<Carta_FernandaMolina_21668044> robadas = new ArrayList<>(cartas.subList(0, n));
         cartas.subList(0, n).clear();
         return robadas; }
+
+    public void devolverCartas(List<Carta_FernandaMolina_21668044> devueltas) {
+        cartas.addAll(devueltas);
+    }
 }
 
 

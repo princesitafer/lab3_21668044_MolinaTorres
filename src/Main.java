@@ -8,6 +8,7 @@ public class Main {
     private static final List<Carta_FernandaMolina_21668044> catalogoCartas = new ArrayList<>();
     private static final List<Ataque_FernandaMolina_21668044> catalogoAtaques = new ArrayList<>();
     private static final List<Mazo_FernandaMolina_21668044> catalogoMazos = new ArrayList<>();
+    private static Juego_FernandaMolina_21668044 juegoActual = null;
 
     public static void main(String[] args) {
         boolean salir = false;
@@ -235,4 +236,24 @@ public class Main {
     private static boolean leerBool(String mensaje) {
         String texto = leerTexto(mensaje).toLowerCase();
         return texto.equals("s") || texto.equals("si"); //caso de verdadero
-    }}
+    }
+
+//Iniciar juego
+    private static void iniciarJuego() {
+        listarMazos();
+        int idMazo1 = leerEntero("id mazo del jugador 1: ");
+        int idMazo2 = leerEntero("id mazo del jugador 2: ");
+        Mazo_FernandaMolina_21668044 mazo1 = buscarMazoPorId(idMazo1);
+        Mazo_FernandaMolina_21668044 mazo2 = buscarMazoPorId(idMazo2);
+        if (mazo1 == null || mazo2 == null) {
+            System.out.println("no hay un mazo con ese id"); return; }
+
+        juegoActual = Juego_FernandaMolina_21668044.iniciar(mazo1, mazo2);
+        System.out.println("juego iniciado, comienza el" + juegoActual.getJugadorActual().getNombre() + "."); }
+
+    private static void mostrarJuego() {
+        if (juegoActual == null) {
+            System.out.println("no hay un juego iniciado");
+            return;}
+        //System.out.println(juegoActual.mostrarJuego());
+        }}
