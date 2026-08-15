@@ -1,3 +1,6 @@
+import java.util.List;
+import java.util.Random;
+
 public class Juego_FernandaMolina_21668044 {
 
     //atributoos
@@ -47,4 +50,24 @@ public class Juego_FernandaMolina_21668044 {
     public void terminarJuego(String mensaje) {
         terminado = true;
         mensajeFinal = mensaje;}
-}
+
+    public static Juego_FernandaMolina_21668044 iniciar(Mazo_FernandaMolina_21668044 mazo1, Mazo_FernandaMolina_21668044 mazo2) {
+        Jugador_FernandaMolina_21668044 jugador1 = prepararJugador("Jugador 1", mazo1);
+        Jugador_FernandaMolina_21668044 jugador2 = prepararJugador("Jugador 2", mazo2);
+
+        Random random = new Random();Jugador_FernandaMolina_21668044 jugadorInicial = random.nextBoolean() ? jugador1 : jugador2;
+        return new Juego_FernandaMolina_21668044(jugador1, jugador2, jugadorInicial);}
+
+    private static Jugador_FernandaMolina_21668044 prepararJugador(String nombre, Mazo_FernandaMolina_21668044 mazo) {
+        List<Carta_FernandaMolina_21668044> mano;
+        do {mazo.barajar();
+            mano = mazo.robar(7);}
+          //  if (!tienePokemonBasico(mano)) {
+          //      mazo.devolverCartas(mano);}}
+
+            //    while (!tienePokemonBasico(mano));
+            //   List<Carta_FernandaMolina_21668044> premios = mazo.robar(6);
+            //   return new Jugador_FernandaMolina_21668044(nombre, mano, mazo, premios);}
+
+   // private static boolean tienePokemonBasico(List<Carta_FernandaMolina_21668044> cartas) {}
+}}
