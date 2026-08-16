@@ -163,6 +163,38 @@ public class Juego_FernandaMolina_21668044 {
                 + " | resistencia: " + resistencia
                 + " | energias: " + energiasStr
                 + " | dano: " + pokemon.getDanoAcumulado()
-                + " | estado: " + pokemon.getEstado();
+                + " | estado: " + pokemon.getEstado();}
+
+    public boolean jugarABanca(CartaPokemon_FernandaMolina_21668044 carta) {
+        if (carta == null || !carta.esBasico()) {return false;}
+
+        if (!jugadorActual.getMano().contains(carta)) {return false;}
+
+        CartaEnJuego_FernandaMolina_21668044 nuevoEnJuego = new CartaEnJuego_FernandaMolina_21668044(carta);
+        boolean agregado = jugadorActual.agregarABanca(nuevoEnJuego);
+        if (!agregado) {return false;}
+
+        jugadorActual.quitarDeMano(carta);
+        return true;}
+
+
+    //activar pokemon
+    public boolean cambiarPokemonActivo(CartaEnJuego_FernandaMolina_21668044 pokemonBanca) {
+        if (pokemonBanca == null || !jugadorActual.getBanca().contains(pokemonBanca)) {return false;}
+
+        CartaEnJuego_FernandaMolina_21668044 activoActual = jugadorActual.getActivo();
+        if (activoActual != null) {
+            int costoRetirada = activoActual.getCarta().getCostoRetirada();
+            if (activoActual.getEnergias().size() < costoRetirada) {return false;}
+
+            List<CartaEnergia_FernandaMolina_21668044> descartadas = activoActual.descartarEnergias(costoRetirada);
+            for (CartaEnergia_FernandaMolina_21668044 energia : descartadas) {
+                jugadorActual.agregarADescarte(energia);}}
+
+        jugadorActual.quitarDeBanca(pokemonBanca);
+        if (activoActual != null) {jugadorActual.agregarABanca(activoActual);}
+
+        jugadorActual.setActivo(pokemonBanca);
+        return true;
     }
 }
