@@ -46,6 +46,10 @@ public class Main {
                     break;
                 case 12:
                     partida.cambiarPokemonActivo();
+                    break;
+                case 13:
+                    partida.pasarTurno();
+                    break;
                 case 0:
                     salir = true;
                     break;

@@ -159,7 +159,6 @@ public class Juego_FernandaMolina_21668044 {
         return carta.getNombre() + " [" + carta.getTipo() + " | " + etapa + "] - PS: "
                 + pokemon.getPsActual() + "/" + carta.getPs()
                 + " | debilidad: " + debilidad
-                + " | debilidad: " + debilidad
                 + " | resistencia: " + resistencia
                 + " | energias: " + energiasStr
                 + " | dano: " + pokemon.getDanoAcumulado()
