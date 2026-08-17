@@ -1,3 +1,7 @@
+/**
+ * Carta contrato para cartas (Energia, entrenador y pokemon)
+ * Consta con un id, numero de expansion, nombre y numero de carta.
+ */
 public abstract class Carta_FernandaMolina_21668044 {
 //atributos
     private static int contadorid = 0;
@@ -6,7 +10,12 @@ public abstract class Carta_FernandaMolina_21668044 {
     private final int numero;
     private final String nombre;
 
-    // constructor
+    /**
+     * Construye una carta
+     * @param expansion numero de expasion, la cual establecen la antiguedad de la carta (base, escarlata purpura, ...)
+     * @param numero numeracion de la carta dentro de la expansion que pertenece
+     * @param nombre nombre de la carta, para poder diferenciarla de otros
+     */
     protected Carta_FernandaMolina_21668044(String expansion, int numero, String nombre) {
         this.expansion = expansion;
         this.numero = numero;
@@ -30,7 +39,11 @@ public abstract class Carta_FernandaMolina_21668044 {
         return nombre;
     }
 
-    //metodo para pasarlo a string!
+    /**
+     * Convierte la carta a String, para facilitar la visualizacion a jugadores
+     * @return "NombreCarta expansion #XX"
+     * ejemplo: Spoink EscarlataPurpura #67
+     */
     @Override
     public String toString() {
         return nombre + " (" + expansion + " #" + numero + ")";

@@ -1,6 +1,13 @@
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Representa la carta que el jugador esta jugando (puede ser activo o en banca)
+ * Contiene danoAcumulado, estados, energias asignadas, turnos y evoluciones
+ *
+ * A diferenciar de {@link CartaPokemon_FernandaMolina_21668044} esta clase va actualizando
+ * el estado de las cartas y solo existe durante la partida
+ */
 public class CartaEnJuego_FernandaMolina_21668044 {
 
     private static int contadorId = 0;
@@ -13,7 +20,11 @@ public class CartaEnJuego_FernandaMolina_21668044 {
     private int turnosEnJuego;
 
 
-    //constrcutor
+    /**
+     * Crea un nuevo pokemon a partir de una cartaPokemon basica, sin energia
+     * sin danos, sin estados y 0 turnos
+     * @param carta carta que entra al juego
+     */
     public CartaEnJuego_FernandaMolina_21668044(CartaPokemon_FernandaMolina_21668044 carta) {
         this.id = contadorId++;
         this.carta = carta;
@@ -47,33 +58,67 @@ public class CartaEnJuego_FernandaMolina_21668044 {
     public int getPsActual() {
         return carta.getPs() - danoAcumulado;}
 
-    //metodos
+
+    /**
+     * Le asigna una carta a la cartaEnJuego (pokemon)
+     * @param energia carta a asignar
+     */
     public void agregarEnergia(CartaEnergia_FernandaMolina_21668044 energia) {
         energias.add(energia);
     }
 
+    /**
+     * Descarta las energias asignadas a un pokemon, quitandolas de energias del juego
+     * Se utiliza al retirar un pokeon, en donde sus energias van a la pila de descarte
+     * @param cantidad cantidad numerica de cartasEnergia a descartar
+     * @return la lista de cartas de energia descartadas
+     */
     public List<CartaEnergia_FernandaMolina_21668044> descartarEnergias(int cantidad) {
         List<CartaEnergia_FernandaMolina_21668044> descartadas = new ArrayList<>(energias.subList(0, cantidad));
         energias.subList(0, cantidad).clear();
         return descartadas;
     }
 
+    /**
+     * Apliar dano al pokemon en juego, se le acumula un dano el cual afecta a sus ps
+     * (minimo 0)
+     * @param cantidad cantidad numerica a restar de su vida
+     */
     public void aplicaDano(int cantidad) { danoAcumulado += cantidad;}
 
+    /**
+     * Cambia el estado de un pokemon, esto se utiliza luego de ataques y habilidades
+     * @param nuevoEstado estado nuevo a aplicar
+     */
     public void cambiarEstado(EstadoPokemon_FernandaMolina_21668044 nuevoEstado) { estado = nuevoEstado;}
 
+    /**
+     * aumenta la cantidad de turnos que el pokemon lleva en juego,esto se utiliza cuando se
+     * quiere evolucionar en donde el pokemon basico requiere minimo 1 turno de antiguedad
+     */
     public void seguirTurno() { turnosEnJuego++;}
 
+    /**
+     * Caso de evolucionar un pokemon, el pokemon se reemplaza por el nuevo con mejores estadisticas
+     * y/o mejores ataques/habilidades Y reiniciar el estado a normal del pokemon
+     * El turno de juego de la cartaEnJuego es 0 al ser una nueva carta.
+     * @param nuevaCarta la carta pokemon a la que evoluciona
+     */
     public void evolucionar(CartaPokemon_FernandaMolina_21668044 nuevaCarta) {
         Evoluciones.add(carta);
         carta = nuevaCarta;
         estado = EstadoPokemon_FernandaMolina_21668044.normal;
         turnosEnJuego = 0;}
 
+    /**
+     * Verifica si es valido una accion (Retirada o ataque) el cual debe pagarse respecto a un costo
+     * @param costo lista (cantidad, tipoEnergia) que se necesita
+     * @return true en caso de que el pokemon tenga la energia suficiente para pagar el costo
+     */
     public boolean puedeCosto(List<Ataque_FernandaMolina_21668044.Costo> costo) {
         for (Ataque_FernandaMolina_21668044.Costo cantEnergia : costo) {
 
-            //incolora paga a cualqueir tipo de energia
+            //incolora paga a cualquier tipo de energia
             if (!cantEnergia.getTipoEnergia().equals("Incolora")) {
                 int disponibles = 0;
                 for (CartaEnergia_FernandaMolina_21668044 energia : energias) {

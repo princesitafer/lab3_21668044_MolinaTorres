@@ -50,6 +50,16 @@ public class Main {
                 case 13:
                     partida.pasarTurno();
                     break;
+                case 14:
+                    partida.robaCarta();
+                    break;
+                case 15:
+                    partida.usarCartaEnergia();
+                    break;
+                case 16:
+                    partida.evolucionarPokemon();
+                    break;
+
                 case 0:
                     salir = true;
                     break;
@@ -70,26 +80,30 @@ public class Main {
 
     private static void mostrarMenuGeneral() {
         System.out.println();
-        System.out.println("--------POKEMON TCG-----------");
+        System.out.println("---------POKEMON TCG---------");
         System.out.println("1. Crear carta energia        ");
         System.out.println("2. Crear ataque               ");
         System.out.println("3. Crear carta pokemon        ");
         System.out.println("4. Crear carta entrenador     ");
         System.out.println("5. Crear mazo                 ");
-        System.out.println("6. barajar mazo               ");
-        System.out.println("7. ver catalogo (cartas/ataques/mazos)");
-        System.out.println("8. iniciar juego              ");
-        System.out.println("9. mostrar juego              ");
-        System.out.println("10. iniciar juego de prueba  (Mazo fuego/rayo VS agua/psiquico) ");
-        System.out.println("0. salir");
+        System.out.println("6. Barajar mazo               ");
+        System.out.println("7. Ver catalogo (cartas/ataques/mazos)");
+        System.out.println("8. Iniciar juego              ");
+        System.out.println("9. Mostrar juego              ");
+        System.out.println("10. Iniciar juego de prueba  (Mazo fuego/rayo VS agua/psiquico) ");
+        System.out.println("0. Salir");
     }
 
     private static void mostrarMenuPartida() {
-        System.out.println();
-        System.out.println("------ durante la partida -----");
-        System.out.println("7. ver catalogo               ");
-        System.out.println("9. mostrar juego              ");
-        System.out.println("11. jugar pokemon basico a la banca");
-        System.out.println("12. cambiar pokemon activo    ");
+        System.out.println("       DURANTE LA PARTIDA     ");
+        System.out.println("-----------------------------");
+        System.out.println("7. Ver catalogo               ");
+        System.out.println("9. Mostrar juego              ");
+        System.out.println("11. Jugar pokemon basico a la banca");
+        System.out.println("12. Cambiar pokemon activo    ");
+        System.out.println("13. Pasar turno    ");
+        System.out.println("14. Robar 1 carta de la baraja");
+        System.out.println("15. Usar carta de energia");
+        System.out.println("16. Evolucionar pokemon");
         System.out.println("0. salir");
     }}

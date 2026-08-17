@@ -3,6 +3,10 @@ import java.util.Random;
 import java.util.Map;
 import java.util.HashMap;
 
+/**
+ * Representa la partida. Se encarga de verificar acciones, modificar a los jugadores y
+ * sus atributos y verifica constantemente si alguien ha ganado o no.
+ */
 public class Juego_FernandaMolina_21668044 {
 
     //atributoos
@@ -14,8 +18,14 @@ public class Juego_FernandaMolina_21668044 {
     private boolean cartaRobadaEsteTurno;
     private boolean terminado;
     private String mensajeFinal;
+    private boolean accionTurno;
 
-    //constructor
+    /**
+     * Inicia una partida, con 2 jugadores
+     * @param jugador1 nombre del primer jugador
+     * @param jugador2 nombre del segundo jugador
+     * @param jugadorInicial jugador el cual inicia el turno (el primero en accionar)
+     */
     Juego_FernandaMolina_21668044(Jugador_FernandaMolina_21668044 jugador1, Jugador_FernandaMolina_21668044 jugador2, Jugador_FernandaMolina_21668044 jugadorInicial) {
         this.jugador1 = jugador1;
         this.jugador2 = jugador2;
@@ -24,7 +34,8 @@ public class Juego_FernandaMolina_21668044 {
         this.partidarioUsadoEsteTurno = false;
         this.cartaRobadaEsteTurno = false;
         this.terminado = false;
-        this.mensajeFinal = null;}
+        this.mensajeFinal = null;
+        this.accionTurno = false;}
 
     // getters
     public Jugador_FernandaMolina_21668044 getJugador1() {return jugador1;}
@@ -36,23 +47,49 @@ public class Juego_FernandaMolina_21668044 {
     public boolean CartaRobadaEsteTurno() {return cartaRobadaEsteTurno;}
     public boolean Terminado() {return terminado;}
     public String getMensajeFinal() {return mensajeFinal;}
+    public boolean accionTurno(){return accionTurno;}
 
     //setters
     public void marcarEnergiaUsada() {energiaUsadaEsteTurno = true;}
     public void marcarPartidarioUsado() {partidarioUsadoEsteTurno = true;}
     public void marcarCartaRobada() {cartaRobadaEsteTurno = true;}
 
+    /**
+     * Termina el turno del jugador actual y le pasa el control al otro jugador.
+     * Va aumentando el contador.
+     */
     public void pasarTurno() {
         jugadorActual = getRival();
         energiaUsadaEsteTurno = false;
         partidarioUsadoEsteTurno = false;
-        cartaRobadaEsteTurno = false;}
+        cartaRobadaEsteTurno = false;
+        accionTurno = false;
 
-    //caso de cumplir las flags
+        if (jugadorActual.getActivo() != null) {
+            jugadorActual.getActivo().seguirTurno();
+        }
+        for (CartaEnJuego_FernandaMolina_21668044 pokemon : jugadorActual.getBanca()) { pokemon.seguirTurno();
+        }}
+
+
+    /**
+     * Verifica si el juego cumple con la bandera (true) al cumplir con una condicion
+     * la cual permite que se termine y mostra el mensaje.
+     * ejemplo "Jugador 1 ha ganado ya que se ha ganado todos sus premios"
+     * @param mensaje mensaje a mostrar
+     */
     public void terminarJuego(String mensaje) {
         terminado = true;
         mensajeFinal = mensaje;}
 
+    /**
+     * Inicia el juego, verifica que ambos jugadores esten preparados por medio
+     * de {@link #prepararJugador(String, Mazo_FernandaMolina_21668044)} y por medio
+     * de random, de manera aleatoria se escoge quien tendra el primer turno para accionar
+     * @param mazo1 mazo del jugador 1
+     * @param mazo2 mazo del jugador 2
+     * @return tda juego listo para comenzar
+     */
     public static Juego_FernandaMolina_21668044 iniciar(Mazo_FernandaMolina_21668044 mazo1, Mazo_FernandaMolina_21668044 mazo2) {
         Jugador_FernandaMolina_21668044 jugador1 = prepararJugador("Jugador 1", mazo1);
         Jugador_FernandaMolina_21668044 jugador2 = prepararJugador("Jugador 2", mazo2);
@@ -60,6 +97,13 @@ public class Juego_FernandaMolina_21668044 {
         Random random = new Random();Jugador_FernandaMolina_21668044 jugadorInicial = random.nextBoolean() ? jugador1 : jugador2;
         return new Juego_FernandaMolina_21668044(jugador1, jugador2, jugadorInicial);}
 
+    /**
+     * Prepara a los jugadores, reparte cartas, baraja sus mazos, verifica validez en mazos,
+     * se les establecen premio.
+     * @param nombre nombre del jugador
+     * @param mazo mazo del jugador
+     * @return jugador listo (validado)
+     */
     private static Jugador_FernandaMolina_21668044 prepararJugador(String nombre, Mazo_FernandaMolina_21668044 mazo) {
         List<Carta_FernandaMolina_21668044> mano;
         do {
@@ -72,6 +116,13 @@ public class Juego_FernandaMolina_21668044 {
         List<Carta_FernandaMolina_21668044> premios = mazo.robar(6);
         return new Jugador_FernandaMolina_21668044(nombre, mano, mazo, premios);
     }
+
+    /**
+     * Metodo el cual verifica que la lista de cartas contenga un pokemon basico para
+     * que pueda ser jugador, esto es clave para la validez de un mazo (1 basico minimo)
+     * @param cartas lista de cartas a revisar
+     * @return true en caso de contener pokemon basico, caso contrario es false
+     */
     private static boolean tienePokemonBasico(List<Carta_FernandaMolina_21668044> cartas) {
         for (Carta_FernandaMolina_21668044 carta : cartas) {
             if (carta instanceof CartaPokemon_FernandaMolina_21668044) {
@@ -79,16 +130,30 @@ public class Juego_FernandaMolina_21668044 {
                 if (pokemon.esBasico()) {return true; }}}
         return false; }
 
+    /**
+     * Facilita visualmente el juego para jugadores, muestra el estado actual de la partida
+     * Mostrando informacion detallada de cada jugador
+     * @return cadena de texto lista para imprimirse en la consola
+     */
     public String mostrarJuego() {
         StringBuilder sb = new StringBuilder();
-        sb.append("------------------------\n");
+        sb.append("-----------------------------\n");
         sb.append("¡¡¡ES TURNO DE ").append(jugadorActual.getNombre()).append("!!!!\n\n");
         sb.append(formatearJugador(jugador1, jugador1 == jugadorActual));
         sb.append(formatearJugador(jugador2, jugador2 == jugadorActual));
-        sb.append("------------------------");
+        sb.append("-----------------------------");
         return sb.toString();
     }
 
+    /**
+     * Muestra visualmente las caracteristicas de la zona de juego de un jugador,
+     * mostrando su cartas en mano, activos,cantidad de premios, cantidad en la pila de descarte, entre otras.
+     * Para evitar trampas, un jugador solo puede ver sus cartas, por lo que cuando no es el turno del jugador,
+     * las cartas se ocultan y solamente se ve la cantidad que tiene
+     * @param jugador jugador del cual se le mostraran sus datos
+     * @param esTurnoActual true si es el turno del jugador (revela las cartas), si no solo sale la cantidad
+     * @return cadena de texto con toda la informacion
+     */
     private static String formatearJugador(Jugador_FernandaMolina_21668044 jugador, boolean esTurnoActual) {
         StringBuilder sb = new StringBuilder();
         sb.append("--- ").append(jugador.getNombre()).append(" ---\n");
@@ -132,6 +197,12 @@ public class Juego_FernandaMolina_21668044 {
         return sb.toString();
     }
 
+    /**
+     * Genera cadena de texto con las estadisticas detalladas del pokemon que esta en el campo activo,
+     * mostrando su vida, energias asignaas,debilidades, resistencias, estado y su estapa (vacio o evolucion)
+     * @param pokemon pokemon el cual esta activo
+     * @return cadena de texto con la informacion
+     */
     private static String formatearPokemonEnJuego(CartaEnJuego_FernandaMolina_21668044 pokemon) {
         if (pokemon == null) {
             return "ninguno";}
@@ -161,9 +232,15 @@ public class Juego_FernandaMolina_21668044 {
                 + " | debilidad: " + debilidad
                 + " | resistencia: " + resistencia
                 + " | energias: " + energiasStr
-                + " | dano: " + pokemon.getDanoAcumulado()
                 + " | estado: " + pokemon.getEstado();}
 
+    /**
+     * Metodo el cual verifica la validez de jugar un pokemon y mandarlo a banca (debe ser basico,
+     * que haya espacio en banca y debe estar en la mano del jugador)
+     * Si es posible, la carta se descarta de la mano y cuenta como una accion dentro del turno
+     * @param carta cartaPokemon que se quiere poner en banca
+     * @return true en caso de que se pueda agregar a banca, falso en caso contrario
+     */
     public boolean jugarABanca(CartaPokemon_FernandaMolina_21668044 carta) {
         if (carta == null || !carta.esBasico()) {return false;}
 
@@ -174,26 +251,116 @@ public class Juego_FernandaMolina_21668044 {
         if (!agregado) {return false;}
 
         jugadorActual.quitarDeMano(carta);
+        accionTurno = true;
         return true;}
 
 
-    //activar pokemon
+    /**
+     * Metodo el cual un pokemon pasa a activo. Para esto debe estar en banca.
+     * Al ser valido esta jugada, el pokemon se descarta de banca y aparece como activo y como CartaEnJuego,
+     * en el cual por medio de {@link #formatearPokemonEnJuego(CartaEnJuego_FernandaMolina_21668044)} se muestra
+     * su informacion de manera detallada.
+     * @param pokemonBanca pokemon el cual se quiere colocar activo
+     * @return true en caso de que sea valido el movimiento, caso contrario es falso.
+     */
     public boolean cambiarPokemonActivo(CartaEnJuego_FernandaMolina_21668044 pokemonBanca) {
-        if (pokemonBanca == null || !jugadorActual.getBanca().contains(pokemonBanca)) {return false;}
+        if (pokemonBanca == null || !jugadorActual.getBanca().contains(pokemonBanca)) {
+            return false;}
 
         CartaEnJuego_FernandaMolina_21668044 activoActual = jugadorActual.getActivo();
         if (activoActual != null) {
             int costoRetirada = activoActual.getCarta().getCostoRetirada();
-            if (activoActual.getEnergias().size() < costoRetirada) {return false;}
+            if (activoActual.getEnergias().size() < costoRetirada) {
+                return false;}
 
             List<CartaEnergia_FernandaMolina_21668044> descartadas = activoActual.descartarEnergias(costoRetirada);
             for (CartaEnergia_FernandaMolina_21668044 energia : descartadas) {
                 jugadorActual.agregarADescarte(energia);}}
 
         jugadorActual.quitarDeBanca(pokemonBanca);
-        if (activoActual != null) {jugadorActual.agregarABanca(activoActual);}
+        if (activoActual != null) {
+            jugadorActual.agregarABanca(activoActual);}
 
         jugadorActual.setActivo(pokemonBanca);
+        accionTurno = true;
+        return true;}
+
+
+    /**
+     * Metodo para sacar carta de la baraja del mismo jugador.
+     * Para que pueda ser valido este movimiento debe ser la primera accion del turno.
+     * Solamente se puede robar 1 por turno, al validar esta se agrega una nueva carta a la mano y se
+     * descarta 1 de la baraja.
+     * Si el jugador no puede sacar cartas ya que se ha quedado con 0 en su baraja, este gana el juego.
+     * llamando a {@link #terminarJuego(String)} y despliegando el mensaje final
+     * @return carta sacada de la baraja
+     */
+    public Carta_FernandaMolina_21668044 robaCarta() {
+        if (cartaRobadaEsteTurno || accionTurno) { return null;}
+
+        Mazo_FernandaMolina_21668044 mazo = jugadorActual.getMazo();
+        if (mazo.estaVacio()) {
+            marcarCartaRobada();
+            accionTurno = true;
+            terminarJuego(getRival().getNombre() + " ha ganado porque " + jugadorActual.getNombre()  + " se quedo sin cartas en su baraja.");
+            return null;}
+
+        List<Carta_FernandaMolina_21668044> robadas = mazo.robar(1);
+        Carta_FernandaMolina_21668044 carta = robadas.get(0);
+        jugadorActual.agregarAMano(carta);
+        marcarCartaRobada();
+        accionTurno = true;
+        return carta;
+    }
+
+    /**
+     * Metodo para asignarle una carta de energia a un pokemon (puede estar en banca o activo). Solamente se puede
+     * asignar 1 energia por turno. En caso de asignarla se descarta de la mano y se visualiza en la
+     * informacion del pokemon gracias a {@link #formatearPokemonEnJuego(CartaEnJuego_FernandaMolina_21668044)}
+     * @param energia carta de energia a asignar
+     * @param pokemonDestino pokemon al cual se le quiere asignar la energia
+     * @return true si es valido el movimiento, caso contrario es false
+     */
+    public boolean usarCartaEnergia(CartaEnergia_FernandaMolina_21668044 energia, CartaEnJuego_FernandaMolina_21668044 pokemonDestino) {
+        if (energiaUsadaEsteTurno) {return false;}
+
+        if (energia == null || pokemonDestino == null) {return false;}
+        if (!jugadorActual.getMano().contains(energia)) {return false;}
+
+        boolean esActivo = pokemonDestino == jugadorActual.getActivo();
+        boolean esDeBanca = jugadorActual.getBanca().contains(pokemonDestino);
+        if (!esActivo && !esDeBanca) {return false;}
+
+        pokemonDestino.agregarEnergia(energia);
+        jugadorActual.quitarDeMano(energia);
+        marcarEnergiaUsada();
+        accionTurno = true;
+        return true; }
+
+    /**
+     * Metodo para evolucionar el pokemon (activo o en banca) utilizando una carta de la mano.
+     * Para que esta accion sea valida, la carta debe ser la evolucion del pokemonDestino (pokemon que ya ha entrado
+     * al juego), y el pokemonDestino debe tener una antiguedad de 1 turno en juego.
+     * @param cartaEvolucion carta evolucion (carta remplazante)
+     * @param pokemonDestino carta basica (pokemon en juego) el cual sera reemplazado/recibira la evolucion
+     * @return true si la evolucion se aplico, false en caso contrario
+     */
+    public boolean evolucionar(CartaPokemon_FernandaMolina_21668044 cartaEvolucion, CartaEnJuego_FernandaMolina_21668044 pokemonDestino) {
+        if (cartaEvolucion == null || pokemonDestino == null) {return false;}
+        if (!jugadorActual.getMano().contains(cartaEvolucion)) {return false;}
+        if (cartaEvolucion.esBasico()) {return false;}
+
+        boolean esActivo = pokemonDestino == jugadorActual.getActivo();
+        boolean esDeBanca = jugadorActual.getBanca().contains(pokemonDestino);
+        if (!esActivo && !esDeBanca) {return false;}
+
+        if (!cartaEvolucion.getEvolucionaDe().equals(pokemonDestino.getCarta().getNombre())) { return false;}
+
+        if (pokemonDestino.getTurnosEnJuego() < 1) { return false;}
+
+        pokemonDestino.evolucionar(cartaEvolucion);
+        jugadorActual.quitarDeMano(cartaEvolucion);
+        accionTurno = true;
         return true;
     }
 }
