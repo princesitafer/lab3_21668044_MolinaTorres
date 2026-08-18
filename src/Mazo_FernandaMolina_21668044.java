@@ -4,24 +4,41 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Representa un mazo de un jugador {@link Jugador_FernandaMolina_21668044}
+ * Guarda las cartas y verifica que sea valido respecto las reglas
+ */
 public class Mazo_FernandaMolina_21668044 {
     private static int contadorId = 0;
     private final int id;
     private final List<Carta_FernandaMolina_21668044> cartas;
 
-    //constructor
+    //constructor privado (para crear un mazo se utiliza crear())
     private Mazo_FernandaMolina_21668044(List<Carta_FernandaMolina_21668044> cartas) {
         this.id = contadorId++;
         this.cartas = cartas;
     }
 
-    //metodos
+    /**
+     * Crea un mazo a partir de una lista de cartas, sin embargo antes de armarlo, se debe verificar a
+     * a traves de {@link #esValido(List)}
+     * @param cartas coleccion de cartas que el jugador quiere usar en su mazo
+     * @return mazo listo para jugar o null en caso de error
+     */
     public static Mazo_FernandaMolina_21668044 crear(List<Carta_FernandaMolina_21668044> cartas) {
         if (!esValido(cartas)) {
             return null; }
         return new Mazo_FernandaMolina_21668044(new ArrayList<>(cartas));
     }
 
+    /**
+     * Revisa si la lista de cartas es valida para una partida respecto a la reglas, debe contar con:
+     * 60 cartas
+     * minimo 1 pokemon basico
+     * no tener 4 pokemon ni cartaEntrenador identicos
+     * @param cartas lista de cartas a verificar
+     * @return true si la baraja es valida, FALSE en caso contrario
+     */
     public static boolean esValido(List<Carta_FernandaMolina_21668044> cartas) {
         if (cartas.size() != 60) {
             return false;
@@ -52,12 +69,24 @@ public class Mazo_FernandaMolina_21668044 {
     public boolean estaVacio() { return cartas.isEmpty(); }
     public void barajar() { Collections.shuffle(cartas);}
 
+    /**
+     * Saca una cantidad especificada de cartas de la baraja del propio jugador
+     * para evitar errores, si se piden mas cartas de las que hay disponibles, se sacan las que quedan
+     * @param cantidad numero de cartas a sacar
+     * @return lista con las cartas sacadas
+     */
     public List<Carta_FernandaMolina_21668044> robar(int cantidad) {
         int n = Math.min(cantidad, cartas.size());
         List<Carta_FernandaMolina_21668044> robadas = new ArrayList<>(cartas.subList(0, n));
         cartas.subList(0, n).clear();
         return robadas; }
 
+
+    /**
+     * Devuelve un grupo de cartas al mazo. Se utiliza en {@link Juego_FernandaMolina_21668044} para prepararJugador
+     * ya que la mano debe contar con 1 pokemon basico, y si no se cumple esta condicion, debe re-barajarse
+     * @param devueltas lista de cartas que se van a devolver a la baraja
+     */
     public void devolverCartas(List<Carta_FernandaMolina_21668044> devueltas) {
         cartas.addAll(devueltas);
     }

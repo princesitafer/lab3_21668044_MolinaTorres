@@ -1,12 +1,21 @@
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Controla las acciones de {@link Jugador_FernandaMolina_21668044} conectandolo con la
+ * logica interna del juego
+ */
 public class MenuPartida_FernandaMolina_21668044 {
 
     private final Listados_FernandaMolina_21668044 listados;
     private final EntradaPlayer_FernandaMolina_21668044 lector;
     private Juego_FernandaMolina_21668044 juegoActual;
 
+    /**
+     * Inicia el menu de la partida
+     * @param listados listados para encontrar mazos para comenzar el juego
+     * @param lector lee las respuestas del jugador
+     */
     public MenuPartida_FernandaMolina_21668044(Listados_FernandaMolina_21668044 listados, EntradaPlayer_FernandaMolina_21668044 lector) {
         this.listados = listados;
         this.lector = lector;
@@ -17,6 +26,9 @@ public class MenuPartida_FernandaMolina_21668044 {
         return juegoActual != null;
     }
 
+    /**
+     * Inicia una partida, pide 2 mazos: del jugador1 y jugador 2. Los cuales son mazos ya creados
+     */
     public void iniciarJuego() {
         listados.listarMazos();
         int idMazo1 = lector.leerEntero("id mazo del jugador 1: ");
@@ -33,7 +45,9 @@ public class MenuPartida_FernandaMolina_21668044 {
         mostrarJuego();
     }
 
-    //crear2mazos ya arma los 2 mazos, los agrega al catalogo, e inicia el juego: solo se recibe el resultado.
+    /**
+     * Inicia una partida de prueba. Con 2 mazos ya generados y asignados a cada jugador
+     */
     public void iniciarJuegoPrueba() {
         juegoActual = MazoPrueba_FernandaMolina_21668044.crear2mazos(listados);
         System.out.println("Juego de prueba iniciado. comienza el " + juegoActual.getJugadorActual().getNombre() + ".");
@@ -48,24 +62,28 @@ public class MenuPartida_FernandaMolina_21668044 {
         System.out.println(juegoActual.mostrarJuego());
     }
 
+    /**
+     * Muestra la mano del jugador y solicita un id del pokemon el cual jugador quiere llevar a banca,
+     * debe ser un pokemon tipo basico y valida que sea un tipo pokemon y/o este en la mano
+     */
     public void jugarABanca() {
         if (juegoActual == null) {
             System.out.println("No hay un juego iniciado"); return;}
 
         List<Carta_FernandaMolina_21668044> mano = juegoActual.getJugadorActual().getMano();
-        System.out.println("--- mano de " + juegoActual.getJugadorActual().getNombre() + " ---");
+        System.out.println("--- Mano del " + juegoActual.getJugadorActual().getNombre() + " ---");
         for (Carta_FernandaMolina_21668044 carta : mano) {
             System.out.println(carta.getId() + " - " + carta);
         }
 
-        int id = lector.leerEntero("id del pokemon basico a jugar a banca: ");
+        int id = lector.leerEntero("Id del pokemon basico a jugar a banca: ");
         Carta_FernandaMolina_21668044 carta = null;
         for (Carta_FernandaMolina_21668044 c : mano) {
             if (c.getId() == id) {
                 carta = c;
                 break; }}
         if (!(carta instanceof CartaPokemon_FernandaMolina_21668044)) {
-            System.out.println("Esa carta no es un pokemon (o no esta en tu mano!))"); return;}
+            System.out.println("Esa carta no es un pokemon (o no esta en tu mano!)"); return;}
 
         CartaPokemon_FernandaMolina_21668044 cartaPokemon = (CartaPokemon_FernandaMolina_21668044) carta;
         boolean sipp = juegoActual.jugarABanca(cartaPokemon);
@@ -75,7 +93,10 @@ public class MenuPartida_FernandaMolina_21668044 {
         } else {
             System.out.println("ERROR, eso no va en las reglas");}}
 
-
+    /**
+     *  Inicia la logica para cambiar un pokemon de banca a activo, muestra los disponibles y le pide un id
+     *  al jugador para que referencie al pokemon que desea mover
+     */
     public void cambiarPokemonActivo() {
         if (juegoActual == null) {
             System.out.println("No hay un juego iniciado");
@@ -86,11 +107,11 @@ public class MenuPartida_FernandaMolina_21668044 {
             System.out.println("No tienes pokemon en la banca.");
             return;}
 
-        System.out.println("--- banca del " + juegoActual.getJugadorActual().getNombre() + " ---");
+        System.out.println("--- Banca del " + juegoActual.getJugadorActual().getNombre() + " ---");
         for (CartaEnJuego_FernandaMolina_21668044 pokemon : banca) {
             System.out.println(pokemon.getId() + " - " + pokemon.getCarta().getNombre());
         }
-        int id = lector.leerEntero("id del pokemon que pasa a activo: ");
+        int id = lector.leerEntero("ID del pokemon que pasa a activo: ");
         CartaEnJuego_FernandaMolina_21668044 elegido = null;
         for (CartaEnJuego_FernandaMolina_21668044 pokemon : banca) {
             if (pokemon.getId() == id) {
@@ -107,6 +128,9 @@ public class MenuPartida_FernandaMolina_21668044 {
             System.out.println("No se pudo cambiar (energia insuficiente para la retirada).");}
     }
 
+    /**
+     * finaliza el turno del jugador actual, actualizando la visualizacion entre jugadores
+     */
     public void pasarTurno() {
         if (juegoActual == null) {System.out.println("No hay un juego iniciado");
             return;}
@@ -116,6 +140,12 @@ public class MenuPartida_FernandaMolina_21668044 {
         mostrarJuego();
     }
 
+    /**
+     * Logica para robar carta.
+     * En caso de que sea movimiento valido se le avisa al jugador, en caso de error tambien y se retorna
+     * al menu de opciones.
+     * Verifica tambien si el juego ha terminado debido a ausencia de cartas en la baraja
+     */
     public void robaCarta(){
         if (juegoActual == null) { //caso de error
             System.out.println("No hay un juego iniciado");return;}
@@ -128,6 +158,11 @@ public class MenuPartida_FernandaMolina_21668044 {
         System.out.println("Robaste un/a: " + carta.getNombre()); mostrarJuego();}
 
 
+    /**
+     * Logica para asignarle una carta de energia a un pokemon, revisa la mano del jugador
+     * para mostarar las energias disponibles para asignar y luego a los pokemones disponibles a recibir
+     * energia. Imprime texto dependiendo el accionar
+     */
     public void usarCartaEnergia() {
         if (juegoActual == null) {System.out.println("No hay un juego iniciado"); return;}
 
@@ -136,7 +171,7 @@ public class MenuPartida_FernandaMolina_21668044 {
         List<Carta_FernandaMolina_21668044> mano = juegoActual.getJugadorActual().getMano();
         List<CartaEnergia_FernandaMolina_21668044> energias = new ArrayList<>();
 
-        System.out.println("--- energias en mano " + juegoActual.getJugadorActual().getNombre() + " ---");
+        System.out.println("--- Energias en mano " + juegoActual.getJugadorActual().getNombre() + " ---");
         for (Carta_FernandaMolina_21668044 carta : mano) {
             if (carta instanceof CartaEnergia_FernandaMolina_21668044) {
                 energias.add((CartaEnergia_FernandaMolina_21668044) carta);
@@ -144,7 +179,7 @@ public class MenuPartida_FernandaMolina_21668044 {
 
         if (energias.isEmpty()) {System.out.println("No tienes cartas de energia en tu mano."); return;}
 
-        int idEnergia = lector.leerEntero("id de la energia a usar: ");
+        int idEnergia = lector.leerEntero("ID de la energia a usar: ");
         CartaEnergia_FernandaMolina_21668044 energia = null;
 
         for (CartaEnergia_FernandaMolina_21668044 e : energias) {
@@ -155,14 +190,14 @@ public class MenuPartida_FernandaMolina_21668044 {
         CartaEnJuego_FernandaMolina_21668044 activo = juegoActual.getJugadorActual().getActivo();
         List<CartaEnJuego_FernandaMolina_21668044> banca = juegoActual.getJugadorActual().getBanca();
 
-        System.out.println("--- pokemons en mano ---");
+        System.out.println("--- Pokemons en mano ---");
         if (activo != null) {System.out.println(activo.getId() + " - " + activo.getCarta().getNombre() + " (activo)"); }
 
         for (CartaEnJuego_FernandaMolina_21668044 pokemon : banca) { System.out.println(pokemon.getId() + " - " + pokemon.getCarta().getNombre() + " (banca)"); }
 
         if (activo == null && banca.isEmpty()) { System.out.println("No tienes pokemon en juego."); return;}
 
-        int idPokemon = lector.leerEntero("id del pokemon al que le agregas la energia: ");
+        int idPokemon = lector.leerEntero("ID del pokemon al que le agregas la energia: ");
         CartaEnJuego_FernandaMolina_21668044 destino = null;
         if (activo != null && activo.getId() == idPokemon) { destino = activo;}
 
@@ -178,12 +213,17 @@ public class MenuPartida_FernandaMolina_21668044 {
         } else {System.out.println("No se pudo usar la energia (ya usaste una este turno).");}}
 
 
+    /**
+     * EvolucionarPOkemon. Muestra exclusivamente las cartas que corresponden a la evolucion de un pokemon
+     * y luego de elegir, se  muestran pokemon basicos. La evolucion es posible si se cumple el minimo de 1 turno, y los
+     * pokemons son compatibles (pre-evolucion y evolucion)
+     */
     public void evolucionarPokemon() {
         if (juegoActual == null) {System.out.println("No hay un juego iniciado"); return;}
 
         List<Carta_FernandaMolina_21668044> mano = juegoActual.getJugadorActual().getMano();
         List<CartaPokemon_FernandaMolina_21668044> evoluciones = new ArrayList<>();
-        System.out.println("--- cartas evolucion en mano " + juegoActual.getJugadorActual().getNombre() + " ---");
+        System.out.println("--- Cartas evolucion en mano " + juegoActual.getJugadorActual().getNombre() + " ---");
         for (Carta_FernandaMolina_21668044 carta : mano) {
             if (carta instanceof CartaPokemon_FernandaMolina_21668044) {
                 CartaPokemon_FernandaMolina_21668044 pokemon = (CartaPokemon_FernandaMolina_21668044) carta;
@@ -195,7 +235,7 @@ public class MenuPartida_FernandaMolina_21668044 {
 
         if (evoluciones.isEmpty()) { System.out.println("No tienes cartas de evolucion en tu mano."); return;}
 
-        int idEvolucion = lector.leerEntero("id de la evolucion a jugar: ");
+        int idEvolucion = lector.leerEntero("ID de la evolucion a jugar: ");
         CartaPokemon_FernandaMolina_21668044 cartaEvolucion = null;
         for (CartaPokemon_FernandaMolina_21668044 e : evoluciones) {
             if (e.getId() == idEvolucion) {cartaEvolucion = e; break;}}
@@ -205,12 +245,12 @@ public class MenuPartida_FernandaMolina_21668044 {
         CartaEnJuego_FernandaMolina_21668044 activo = juegoActual.getJugadorActual().getActivo();
         List<CartaEnJuego_FernandaMolina_21668044> banca = juegoActual.getJugadorActual().getBanca();
 
-        System.out.println("--- pokemon en juego ---");
+        System.out.println("--- Pokemon en juego ---");
         if (activo != null) { System.out.println(activo.getId() + " - " + activo.getCarta().getNombre() + " (activo)");}
         for (CartaEnJuego_FernandaMolina_21668044 pokemon : banca) { System.out.println(pokemon.getId() + " - " + pokemon.getCarta().getNombre() + " (banca)");}
         if (activo == null && banca.isEmpty()) { System.out.println("No tienes pokemon en juego."); return;}
 
-        int idPokemon = lector.leerEntero("id del pokemon a evolucionar: ");
+        int idPokemon = lector.leerEntero("ID del pokemon a evolucionar: ");
         CartaEnJuego_FernandaMolina_21668044 destino = null;
         if (activo != null && activo.getId() == idPokemon) {destino = activo;}
         else {
@@ -224,7 +264,7 @@ public class MenuPartida_FernandaMolina_21668044 {
         System.out.println(destino.getCarta().getNombre() + " evoluciono exitosamente!");
         mostrarJuego();
         } else {
-            System.out.println("No se pudo evolucionar (verifica que la carta evolucione de ese pokemon y que lleve al menos un turno en juego).");
+            System.out.println("No se pudo evolucionar (verifica las cartas y que lleve al menos un turno en juego).");
         }
     }
 }

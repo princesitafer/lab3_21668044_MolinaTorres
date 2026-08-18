@@ -347,16 +347,16 @@ public class Juego_FernandaMolina_21668044 {
      */
     public boolean evolucionar(CartaPokemon_FernandaMolina_21668044 cartaEvolucion, CartaEnJuego_FernandaMolina_21668044 pokemonDestino) {
         if (cartaEvolucion == null || pokemonDestino == null) {return false;}
-        if (!jugadorActual.getMano().contains(cartaEvolucion)) {return false;}
-        if (cartaEvolucion.esBasico()) {return false;}
 
         boolean esActivo = pokemonDestino == jugadorActual.getActivo();
         boolean esDeBanca = jugadorActual.getBanca().contains(pokemonDestino);
         if (!esActivo && !esDeBanca) {return false;}
 
-        if (!cartaEvolucion.getEvolucionaDe().equals(pokemonDestino.getCarta().getNombre())) { return false;}
-
+        if (!jugadorActual.getMano().contains(cartaEvolucion)) {return false;}
         if (pokemonDestino.getTurnosEnJuego() < 1) { return false;}
+
+        String evolucionaDe = cartaEvolucion.getEvolucionaDe();
+        if (evolucionaDe == null || !evolucionaDe.equals(pokemonDestino.getCarta().getNombre())) {return false;}
 
         pokemonDestino.evolucionar(cartaEvolucion);
         jugadorActual.quitarDeMano(cartaEvolucion);

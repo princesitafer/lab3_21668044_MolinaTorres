@@ -1,6 +1,18 @@
+/**
+ *Clase principal del programa, es la representacion visual del menu para que los
+ * jugadores decidan que accionar.
+ * Se le pide constantemente que elija que opcion tomar y va ejecutandose segun corresponda
+ * Contando con un menu general (para crear cartas, mazos, ataques) y el menu dentro del juego
+ */
 public class Main {
-    public static void main(String[] args) {
 
+    /**
+     * Metodo que inicializa los registros, lector de entrada, constructor de instancias.
+     * A traves de un bucle while infinito (hasta que el jugador decida salir) toma/lee la accion que
+     * desea el jugador y se redirige al metodo correspondiente atraves de "switch"
+     * @param args
+     */
+    public static void main(String[] args) {
         Listados_FernandaMolina_21668044 listados = new Listados_FernandaMolina_21668044();
         EntradaPlayer_FernandaMolina_21668044 lector = new EntradaPlayer_FernandaMolina_21668044();
         MenuConstructor_FernandaMolina21668044 constructor = new MenuConstructor_FernandaMolina21668044(listados, lector);
@@ -64,14 +76,42 @@ public class Main {
                     salir = true;
                     break;
                 default:
-                    System.out.println("error");
+                    System.out.println("ERROR");
                     if (!partida.juegoIniciado()) {
                         mostrarMenu(partida);}
             }
         }
-        System.out.println("bye bye");
+        System.out.println("BYE BYE ");
+        System.out.println("⡐⢂⠲⡐⢢⢀⠂⡔⠠⠒⡄⢃⡒⠔⡂⠖⡐⢆⠒⡔⢂⠲⡐⢂⠖⡐⢢⠒⡰⢂⡈⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n" +
+                "⠰⡉⢆⢡⠃⣄⠣⢀⠣⠄⢘⡡⠘⡄⢣⢘⠰⣈⠒⡌⡘⠤⡑⢊⠔⡉⢆⠱⢠⠃⡄⣹⣿⣿⣿⣿⣿⣿⣿⣿⣿⢿⣻⡽⣯⠟\n" +
+                "⢂⠱⡈⠆⣸⢆⠡⢂⠒⣈⠐⡄⢋⠔⡡⢊⠔⢢⠑⡄⢃⡒⢡⠊⡔⢡⠊⡔⢡⠊⡔⢙⣿⣿⣿⣿⣿⣿⣿⣿⣟⣯⢿⡽⢧⢋\n" +
+                "⡈⢆⡑⢲⢻⣌⡳⣌⢶⣠⢃⠘⠤⢊⠔⡡⢊⠤⢃⠜⡰⢈⠆⡱⢈⠆⡱⢈⠆⡱⢈⠜⣿⣿⣿⣿⣿⣿⣿⣿⢯⣟⣯⣟⡯⢆\n" +
+                "⡐⢂⠀⡀⠁⢚⠿⣽⣻⢾⣭⠎⡐⢣⠘⡄⢣⠘⡄⢎⠰⡁⢎⠰⡁⢎⠰⡁⢎⠰⡁⠆⢿⡿⣿⣿⣿⣿⡿⣯⣿⣻⢾⣽⣛⡆\n" +
+                "⡘⢄⣀⠀⠸⣿⣿⣶⣭⡛⢾⣓⠈⢆⠱⡈⢆⠱⡈⢆⠱⡈⢆⠱⡈⢆⠱⡈⢆⠱⣈⠱⡘⠿⡽⢻⡞⣷⢻⢯⠷⣟⠿⠾⠝⠂\n" +
+                "⠌⣸⣿⢿⡄⢻⣿⣿⣿⣿⣷⣦⣉⠢⡑⢌⠢⡑⢌⠢⡑⢌⠢⡑⢌⠢⡑⢌⠢⡑⠤⢃⠄⠰⢀⠃⡐⠠⠂⣀⣢⣴⣶⣿⡇⠀\n" +
+                "⢲⣿⢯⣟⣷⡘⣿⣿⣿⣿⣿⣿⣿⣷⣮⡀⢇⡘⢄⠣⡘⢄⠣⡘⢄⠣⡘⢢⢑⡘⡰⢉⠜⠀⡌⣤⣴⣶⣿⣿⣿⣿⣿⣿⠇⠀\n" +
+                "⣿⢯⣟⡿⣞⠳⡘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣦⡘⠄⢣⣜⣀⣃⣘⣂⣡⣑⣂⣈⢐⣁⣎⣶⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠀⡐\n" +
+                "⣿⢯⡿⣽⢏⢣⠐⡈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠏⣀⠔⡠\n" +
+                "⠌⢋⡙⠤⠋⢄⠃⠤⠁⠙⢿⣿⡿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⣡⣾⢯⣟⡔\n" +
+                "⠀⠂⠀⠄⢁⠂⠌⠤⢁⠂⠀⢡⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣯⡻⢋⣥⣾⡿⣯⣟⡾⡐\n" +
+                "⠀⠀⠀⠀⠀⡈⠰⢈⠆⡘⢠⣿⣿⣿⣿⡿⠛⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠛⢿⣿⣿⣿⣿⣿⣷⡜⢯⣷⣻⢷⡻⣜⠡\n" +
+                "⠀⠀⠀⠀⠀⢀⠡⢊⠔⣉⣾⣿⣿⣿⣿⠘⠛⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠘⠟⠀⣿⣿⣿⣿⣿⣿⣿⡨⢓⡹⢎⡱⢌⠡\n" +
+                "⠀⠀⠀⠀⠀⠀⠂⠥⡚⣼⣿⣿⣿⣿⣿⣶⣤⣾⣿⣿⣿⡿⠿⣿⣿⣿⣿⣿⣿⣷⣤⣶⣿⣿⣿⣿⣿⣿⣿⣇⠡⠒⢄⠒⡨⠐\n" +
+                "⠀⠀⠀⠀⠀⠠⡉⢦⢡⡿⢟⡻⠟⠿⣿⣿⣿⣿⣿⣿⣿⣷⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⡿⢟⢻⡛⢻⣿⣿⣿⡄⢡⠊⠤⡑⠌\n" +
+                "⢀⡄⣄⢢⣌⡵⣜⣮⢹⣡⠚⣔⢋⢎⣹⣿⣿⣿⣿⣿⣿⡿⠿⠿⠿⢿⣿⣿⣿⣿⣿⣿⠔⣊⠦⣍⢣⢾⣿⣿⡧⢮⣝⣲⢡⢊\n" +
+                "⣾⣼⣞⡷⣾⣽⣻⢾⣸⣷⣼⣬⣷⣴⣿⣿⣿⣿⣿⣿⡏⣾⣿⣿⣿⣷⢹⣿⣿⣿⣿⣿⣲⣩⣶⣬⣶⣾⣿⣿⣿⠾⣽⣳⣏⠆\n" +
+                "⣿⢾⣽⣻⢷⣯⣟⣯⣧⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣙⣿⠿⡿⣏⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣿⣳⢿⡌\n" +
+                "⣿⢯⣷⢿⣻⡾⣽⣳⣯⢧⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⣾⣽⡻⡔\n" +
+                "⣟⡿⣞⣯⢷⣻⣽⣳⢯⡟⣇⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠓⣯⠳⠌\n" +
+                "⠸⢹⠙⡎⢏⠳⢍⠫⡙⡜⢄⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠣⡙⡐");
+
     }
 
+    /**
+     * Revisa si se ha iniciado un juego, si es asi se muestra el menu de partida (para tomar decisiones
+     * dentro del juego iniciado), o en caso contrario, se muestra el menu general (para crear instancias)
+     * @param partida objeto partida
+     */
     private static void mostrarMenu(MenuPartida_FernandaMolina_21668044 partida) {
         if (partida.juegoIniciado()) {
             mostrarMenuPartida();
@@ -90,7 +130,7 @@ public class Main {
         System.out.println("7. Ver catalogo (cartas/ataques/mazos)");
         System.out.println("8. Iniciar juego              ");
         System.out.println("9. Mostrar juego              ");
-        System.out.println("10. Iniciar juego de prueba  (Mazo fuego/rayo VS agua/psiquico) ");
+        System.out.println("10. Iniciar juego de prueba  (Mazos: fuego/rayo VS agua/psiquico) ");
         System.out.println("0. Salir");
     }
 
@@ -105,5 +145,9 @@ public class Main {
         System.out.println("14. Robar 1 carta de la baraja");
         System.out.println("15. Usar carta de energia");
         System.out.println("16. Evolucionar pokemon");
-        System.out.println("0. salir");
+        System.out.println("17. UsarCartaEntrenador");
+        System.out.println("18. UsarHabilidadPokemon");
+        System.out.println("19. UsarAtaquePokemon");
+        System.out.println("20. Deshacer jugada");
+        System.out.println("0. Salir");
     }}

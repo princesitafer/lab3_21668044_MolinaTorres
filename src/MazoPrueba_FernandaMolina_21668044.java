@@ -1,7 +1,10 @@
 import java.util.ArrayList;
 import java.util.List;
 
-
+/**
+ * Mazo de prueba. Facilita en {@link Main} para ejecutar una partida sin necesidad de crear instancias
+ * (cartas, ataques, mazos) y comenzar de inmediato con una opcion del menu.
+ */
 public class MazoPrueba_FernandaMolina_21668044 {
     public static Juego_FernandaMolina_21668044 crear2mazos(Listados_FernandaMolina_21668044 listados) {
         //ataques

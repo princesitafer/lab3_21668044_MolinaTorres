@@ -1,16 +1,29 @@
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Ayuda a la construccion de cartas, ataque y mazos.
+ * Ya que solicita y lee los datos al jugador y los guarda en el listado {@link Listados_FernandaMolina_21668044}
+ */
 public class MenuConstructor_FernandaMolina21668044 {
 
     private final Listados_FernandaMolina_21668044 listados;
     private final EntradaPlayer_FernandaMolina_21668044 lector;
 
+    /**
+     * Constructor, conecta los listados junto al lector de entrada para facilitar metodos
+     * @param listados catalogo de instancias
+     * @param lector lee y valida respuestas del jugador
+     */
     public MenuConstructor_FernandaMolina21668044(Listados_FernandaMolina_21668044 listados, EntradaPlayer_FernandaMolina_21668044 lector) {
         this.listados = listados;
         this.lector = lector;
     }
 
+    /**
+     * Preguntas para crear una carta de energia, pidiendo su expansion, numero y tipoEneergia.
+     * Luego de estos datos se guardan en listados
+     */
     public void crearCartaEnergia() {
         String expansion = lector.leerTexto("expansion: ");
         int numero = lector.leerEntero("numero: ");
@@ -21,6 +34,10 @@ public class MenuConstructor_FernandaMolina21668044 {
         System.out.println("carta de energia creada con id " + carta.getId());
     }
 
+    /**
+     * Preguntas para crear un ataque, pidiendo su ataque, descripcion, dano (int), costo, cantidad y TipoEnergia.
+     * Luego de estos datos se guardan en listados
+     */
     public void crearAtaque() {
         String nombre = lector.leerTexto("Nombre del ataque: ");
         String descripcion = lector.leerTexto("Desc: ");
@@ -40,6 +57,10 @@ public class MenuConstructor_FernandaMolina21668044 {
         System.out.println("ataque creado con id " + ataque.getId());
     }
 
+    /**
+     * Preguntas para crear una carta pokemon, preguntando por sus atributos.
+     * Luego de leerlos y validar que sean correctos se guardan en listados
+     */
     public void crearCartaPokemon() {
         String expansion = lector.leerTexto("Expansion: ");
         int numero = lector.leerEntero("Numero: ");
@@ -76,6 +97,10 @@ public class MenuConstructor_FernandaMolina21668044 {
         System.out.println("carta pokemon creada con id " + carta.getId());
     }
 
+    /**
+     * Preguntas para crear una carta de entrenador y sus atributos
+     * Luego de estos datos se guardan en listados
+     */
     public void crearCartaEntrenador() {
         String expansion = lector.leerTexto("expansion: ");
         int numero = lector.leerEntero("num: ");
@@ -89,6 +114,11 @@ public class MenuConstructor_FernandaMolina21668044 {
         System.out.println("carta entrenador creada con id " + carta.getId());
     }
 
+    /**
+     * Permite que el jugador arme un mazo respecto las cartas y copias las que el desee.
+     * Debe ser un mazo legal que cumpla las condiciones de 60 cartas, 4 copias identicas de Pokemon o Entrenador maximas
+     * En caso de que no sea valido el mazo, se rechaza la creacion
+     */
     public void crearMazo() {
         List<Carta_FernandaMolina_21668044> cartasMazo = new ArrayList<>();
         System.out.println("arme el mazo agregando cartas por id (deben ser 60 cartas).");
@@ -117,6 +147,10 @@ public class MenuConstructor_FernandaMolina21668044 {
         listados.agregarMazo(mazo);
         System.out.println("mazo creado con id "+mazo.getId());}
 
+    /**
+     * Pide el id de un mazo que exista en el listado
+     * para asi barajar sus cartas. Esto se utiliza al prepararJugador previo a iniciar una partida
+     */
     public void barajarMazo() {
         listados.listarMazos();
         int id = lector.leerEntero("id del mazo a barajar: ");
