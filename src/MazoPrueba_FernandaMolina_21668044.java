@@ -4,6 +4,8 @@ import java.util.List;
 /**
  * Mazo de prueba. Facilita en {@link Main} para ejecutar una partida sin necesidad de crear instancias
  * (cartas, ataques, mazos) y comenzar de inmediato con una opcion del menu.
+ * Siendo el mazo 1 de fuego y rayo
+ * Siendo el mazo 2 de agua y psiquico
  */
 public class MazoPrueba_FernandaMolina_21668044 {
     public static Juego_FernandaMolina_21668044 crear2mazos(Listados_FernandaMolina_21668044 listados) {
@@ -17,7 +19,7 @@ public class MazoPrueba_FernandaMolina_21668044 {
         costoRayo.add(new Ataque_FernandaMolina_21668044.Costo(1, "Rayo"));
         costoRayo.add(new Ataque_FernandaMolina_21668044.Costo(1, "Incolora"));
 
-        Ataque_FernandaMolina_21668044 rayo = new Ataque_FernandaMolina_21668044(costoRayo, "Rayo", "cescarga electrica", 60, new EfectoNoefect_FernandaMolina_21668044());
+        Ataque_FernandaMolina_21668044 rayo = new Ataque_FernandaMolina_21668044(costoRayo, "Rayo", "Descarga electrica", 60, new EfectoNoefect_FernandaMolina_21668044());
 
         List<Ataque_FernandaMolina_21668044.Costo> costoAscuas = new ArrayList<>();
         costoAscuas.add(new Ataque_FernandaMolina_21668044.Costo(1, "Fuego"));
@@ -26,16 +28,16 @@ public class MazoPrueba_FernandaMolina_21668044 {
         List<Ataque_FernandaMolina_21668044.Costo> costoLanzallamas = new ArrayList<>();
         costoLanzallamas.add(new Ataque_FernandaMolina_21668044.Costo(1, "Fuego"));
         costoLanzallamas.add(new Ataque_FernandaMolina_21668044.Costo(1, "Incolora"));
-        Ataque_FernandaMolina_21668044 lanzallamas = new Ataque_FernandaMolina_21668044(costoLanzallamas, "Lanzallamas", "LLAMEn a los bomberos", 70, new EfectoNoefect_FernandaMolina_21668044());
+        Ataque_FernandaMolina_21668044 lanzallamas = new Ataque_FernandaMolina_21668044(costoLanzallamas, "Lanzallamas", "¡Llamen a los bomberos!", 70, new EfectoNoefect_FernandaMolina_21668044());
 
         List<Ataque_FernandaMolina_21668044.Costo> costoPistolaAgua = new ArrayList<>();
         costoPistolaAgua.add(new Ataque_FernandaMolina_21668044.Costo(1, "Agua"));
-        Ataque_FernandaMolina_21668044 pistolaAgua = new Ataque_FernandaMolina_21668044(costoPistolaAgua, "Pistola de Agua", "chorrito de agua", 20, new EfectoNoefect_FernandaMolina_21668044());
+        Ataque_FernandaMolina_21668044 pistolaAgua = new Ataque_FernandaMolina_21668044(costoPistolaAgua, "Pistola de Agua", "Chorrito de agua", 20, new EfectoNoefect_FernandaMolina_21668044());
 
         List<Ataque_FernandaMolina_21668044.Costo> costoHidrobomba = new ArrayList<>();
         costoHidrobomba.add(new Ataque_FernandaMolina_21668044.Costo(2, "Agua"));
         costoHidrobomba.add(new Ataque_FernandaMolina_21668044.Costo(1, "Incolora"));
-        Ataque_FernandaMolina_21668044 hidrobomba = new Ataque_FernandaMolina_21668044(costoHidrobomba, "Hidrobomba", "LISTOS PARA EL BANO?", 80, new EfectoNoefect_FernandaMolina_21668044());
+        Ataque_FernandaMolina_21668044 hidrobomba = new Ataque_FernandaMolina_21668044(costoHidrobomba, "Hidrobomba", "¿LISTOS PARA EL BANO?", 80, new EfectoNoefect_FernandaMolina_21668044());
 
         List<Ataque_FernandaMolina_21668044.Costo> costoConfusion = new ArrayList<>();
         costoConfusion.add(new Ataque_FernandaMolina_21668044.Costo(1, "Psiquica"));
@@ -43,7 +45,7 @@ public class MazoPrueba_FernandaMolina_21668044 {
 
         List<Ataque_FernandaMolina_21668044.Costo> costoPsicorayo = new ArrayList<>();
         costoPsicorayo.add(new Ataque_FernandaMolina_21668044.Costo(2, "Psiquica"));
-        Ataque_FernandaMolina_21668044 psicorayo = new Ataque_FernandaMolina_21668044(costoPsicorayo, "Psicorayo", "el mentalista", 60, new EfectoNoefect_FernandaMolina_21668044());
+        Ataque_FernandaMolina_21668044 psicorayo = new Ataque_FernandaMolina_21668044(costoPsicorayo, "Psicorayo", "El mentalista D:", 60, new EfectoNoefect_FernandaMolina_21668044());
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -60,9 +62,10 @@ public class MazoPrueba_FernandaMolina_21668044 {
         List<Ataque_FernandaMolina_21668044> ataquesCharmeleon = new ArrayList<>();ataquesCharmeleon.add(lanzallamas);
         CartaPokemon_FernandaMolina_21668044 charmeleon = new CartaPokemon_FernandaMolina_21668044("Base", 47, "Charmeleon", "Charmander", 90, "Fuego", "Agua", null, 2, false, null, ataquesCharmeleon);
 
-        CartaEntrenador_FernandaMolina_21668044 pokeBall = new CartaEntrenador_FernandaMolina_21668044("Base", 100, "Poke Ball", "objeto", "Busca un Pokemon en tu mazo y lo pone en tu mano", new EfectoNoefect_FernandaMolina_21668044());
+        CartaEntrenador_FernandaMolina_21668044 pokeBall = new CartaEntrenador_FernandaMolina_21668044("Base", 100, "Poke Ball", "objeto", "Roba una carta pokemon de tu mazo", new EfectoPokeball_FernandaMolina_21668044());
 
-        CartaEntrenador_FernandaMolina_21668044 pocion = new CartaEntrenador_FernandaMolina_21668044("Base", 101, "Pocion", "objeto", "Cura 30 de dano a un Pokemon", new EfectoNoefect_FernandaMolina_21668044());
+        CartaEntrenador_FernandaMolina_21668044 pocion = new CartaEntrenador_FernandaMolina_21668044("Base", 101, "Pocion", "objeto", "Cura 30 de dano a un Pokemon", new EfectoCura_FernandaMolina_21668044(30));
+        CartaEntrenador_FernandaMolina_21668044 profesorOak = new CartaEntrenador_FernandaMolina_21668044("Base", 88, "Profesor Oak", "partidario", "Descarta tu mano y roba 7 nuevas cartas", new EfectoProfeOak_FernandaMolina_21668044());
 
         CartaEnergia_FernandaMolina_21668044 energiaRayo = new CartaEnergia_FernandaMolina_21668044("Base", 200, "Rayo");
         CartaEnergia_FernandaMolina_21668044 energiaFuego = new CartaEnergia_FernandaMolina_21668044("Base", 201, "Fuego");
@@ -107,9 +110,13 @@ public class MazoPrueba_FernandaMolina_21668044 {
         cartasMazo1.add(pocion);
         cartasMazo1.add(pocion);
 
-        // 18energia rayo
-        cartasMazo1.add(energiaRayo);
-        cartasMazo1.add(energiaRayo);
+        //4 profesorOak
+        cartasMazo1.add(profesorOak);
+        cartasMazo1.add(profesorOak);
+        cartasMazo1.add(profesorOak);
+        cartasMazo1.add(profesorOak);
+
+        // 16energia rayo
         cartasMazo1.add(energiaRayo);
         cartasMazo1.add(energiaRayo);
         cartasMazo1.add(energiaRayo);
@@ -127,9 +134,7 @@ public class MazoPrueba_FernandaMolina_21668044 {
         cartasMazo1.add(energiaRayo);
         cartasMazo1.add(energiaRayo);
 
-        // 18 energia fuego
-        cartasMazo1.add(energiaFuego);
-        cartasMazo1.add(energiaFuego);
+        // 16 energia fuego
         cartasMazo1.add(energiaFuego);
         cartasMazo1.add(energiaFuego);
         cartasMazo1.add(energiaFuego);
@@ -168,16 +173,16 @@ public class MazoPrueba_FernandaMolina_21668044 {
                 "Base", 97, "Kadabra", "Abra", 80, "Psiquica", "Oscura", null, 2, false, null, ataquesKadabra);
 
         CartaEntrenador_FernandaMolina_21668044 superPocion = new CartaEntrenador_FernandaMolina_21668044(
-                "Base", 102, "Super Pocion", "objeto", "Cura 60 a un pokemon", new EfectoNoefect_FernandaMolina_21668044());
+                "Base", 102, "Super Pocion", "objeto", "Cura 60 a un pokemon", new EfectoCura_FernandaMolina_21668044(60));
 
-        CartaEntrenador_FernandaMolina_21668044 cambio = new CartaEntrenador_FernandaMolina_21668044("Base", 103, "Cambio", "entrenador", "Cambia tu pokemon activo por uno random de la banca", new EfectoNoefect_FernandaMolina_21668044());
+        CartaEntrenador_FernandaMolina_21668044 cambio = new CartaEntrenador_FernandaMolina_21668044("Base", 103, "Cambio", "objeto", "Cambia tu pokemon activo por uno random de la banca", new EfectoCambio_FernandaMolina_21668044());
 
         CartaEnergia_FernandaMolina_21668044 energiaAgua = new CartaEnergia_FernandaMolina_21668044("Base", 202, "Agua");
         CartaEnergia_FernandaMolina_21668044 energiaPsiquica = new CartaEnergia_FernandaMolina_21668044("Base", 203, "Psiquica");
 
 
         List<Carta_FernandaMolina_21668044> cartasMazo2 = new ArrayList<>();
-        // 4 squirtleq
+        // 4 squirtle
         cartasMazo2.add(squirtle);
         cartasMazo2.add(squirtle);
         cartasMazo2.add(squirtle);
@@ -213,9 +218,13 @@ public class MazoPrueba_FernandaMolina_21668044 {
         cartasMazo2.add(cambio);
         cartasMazo2.add(cambio);
 
-        // 18 Energia Agua
-        cartasMazo2.add(energiaAgua);
-        cartasMazo2.add(energiaAgua);
+        //4cambio
+        cartasMazo2.add(profesorOak);
+        cartasMazo2.add(profesorOak);
+        cartasMazo2.add(profesorOak);
+        cartasMazo2.add(profesorOak);
+
+        // 16 Energia Agua
         cartasMazo2.add(energiaAgua);
         cartasMazo2.add(energiaAgua);
         cartasMazo2.add(energiaAgua);
@@ -233,9 +242,7 @@ public class MazoPrueba_FernandaMolina_21668044 {
         cartasMazo2.add(energiaAgua);
         cartasMazo2.add(energiaAgua);
 
-        // 18 Energia Psiquica
-        cartasMazo2.add(energiaPsiquica);
-        cartasMazo2.add(energiaPsiquica);
+        // 16 Energia Psiquica
         cartasMazo2.add(energiaPsiquica);
         cartasMazo2.add(energiaPsiquica);
         cartasMazo2.add(energiaPsiquica);

@@ -3,6 +3,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 /**
  * Representa un mazo de un jugador {@link Jugador_FernandaMolina_21668044}
@@ -89,6 +90,25 @@ public class Mazo_FernandaMolina_21668044 {
      */
     public void devolverCartas(List<Carta_FernandaMolina_21668044> devueltas) {
         cartas.addAll(devueltas);
+    }
+
+    /**
+     * Busca un pokemon random en las cartas del mazo, lo saca y lo retorna para que pueda ser
+     * utilizado en {@link EfectoPokeball_FernandaMolina_21668044}
+     * @return pokemon seleccionado de manera random o null en caso de que no hayan pokemon diosponibles
+     */
+    public CartaPokemon_FernandaMolina_21668044 buscarPokemonRandom() {
+        List<CartaPokemon_FernandaMolina_21668044> pokemones = new ArrayList<>();
+        for (Carta_FernandaMolina_21668044 carta : cartas) {
+            if (carta instanceof CartaPokemon_FernandaMolina_21668044) {
+                pokemones.add((CartaPokemon_FernandaMolina_21668044) carta);}}
+
+        if (pokemones.isEmpty()) {return null;}
+
+        Random random = new Random();
+        CartaPokemon_FernandaMolina_21668044 elegido = pokemones.get(random.nextInt(pokemones.size()));
+        cartas.remove(elegido);
+        return elegido;
     }
 }
 

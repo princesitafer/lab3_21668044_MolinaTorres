@@ -133,4 +133,12 @@ public class CartaEnJuego_FernandaMolina_21668044 {
         for (Ataque_FernandaMolina_21668044.Costo par : costo) { totalRequerido += par.getCantidad();}
         return energias.size() >= totalRequerido;
     }
+
+    /**
+     * Cura dano acumulado, pero con la condicion de que el minimo de danoAcumulado es 0
+     * @param cantidad cantidad numerica a curar
+     */
+    public void curar(int cantidad) {
+        danoAcumulado = Math.max(0, danoAcumulado - cantidad);
+    }
 }

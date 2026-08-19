@@ -71,8 +71,6 @@ public class Jugador_FernandaMolina_21668044 {
 
     public void quitarDeMano(Carta_FernandaMolina_21668044 carta) { mano.remove(carta);}
 
-    //toma n cantidad de premios (depende de si es ex o no)
-
     /**
      * Metodo el cual toma una n cantida de cartas de premio las cuales se dirigen a la mano del jugador
      * Esto sirve al derribar un pokemon, ya que luego de esto se deben retirar premios:

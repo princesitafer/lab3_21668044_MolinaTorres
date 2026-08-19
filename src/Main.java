@@ -71,7 +71,14 @@ public class Main {
                 case 16:
                     partida.evolucionarPokemon();
                     break;
-
+                case 17:
+                    partida.usarCartaEntrenador();
+                    break;
+                /**
+                 * case 18:
+                 *                     partida.evolucionarPokemon();
+                 *                     break;
+                 */
                 case 0:
                     salir = true;
                     break;
@@ -137,7 +144,6 @@ public class Main {
     private static void mostrarMenuPartida() {
         System.out.println("       DURANTE LA PARTIDA     ");
         System.out.println("-----------------------------");
-        System.out.println("7. Ver catalogo               ");
         System.out.println("9. Mostrar juego              ");
         System.out.println("11. Jugar pokemon basico a la banca");
         System.out.println("12. Cambiar pokemon activo    ");

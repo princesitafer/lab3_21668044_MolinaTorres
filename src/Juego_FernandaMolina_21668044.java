@@ -363,4 +363,27 @@ public class Juego_FernandaMolina_21668044 {
         accionTurno = true;
         return true;
     }
+
+    /**
+     * Metodo en el que se ocupa una carta de entrenador de la mano.
+     * Se puede usar 1 carta de partidario por turno y las de objeto no tienen limite, se utilizan por
+     * medio de un efecto
+     * @param carta carta a utilizar
+     * @param argsExtras argumentos extras que se pueden necesitar dependiendo del objeto (si necesita un pokemon, una lista de cartas, etc)
+     * @return true si la carta se utiliza exitosamente, o false en caso contrario
+     */
+    public boolean usarCartaEntrenador(CartaEntrenador_FernandaMolina_21668044 carta, List<Object> argsExtras) {
+        if (carta == null) {return false;}
+        if (!jugadorActual.getMano().contains(carta)) {return false;}
+        if (carta.getTipo().equals("partidario") && partidarioUsadoEsteTurno) {return false;}
+
+        jugadorActual.quitarDeMano(carta);
+        jugadorActual.agregarADescarte(carta);
+        if (carta.getTipo().equals("partidario")) {
+            marcarPartidarioUsado();
+        }
+
+        carta.getEfecto().ejecutar(this, argsExtras);
+        accionTurno = true;
+        return true; }
 }

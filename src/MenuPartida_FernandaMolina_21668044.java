@@ -3,7 +3,7 @@ import java.util.List;
 
 /**
  * Controla las acciones de {@link Jugador_FernandaMolina_21668044} conectandolo con la
- * logica interna del juego
+ * logica interna del juego y desplegando textos en la consola para ayudar visualmente a los jugadores
  */
 public class MenuPartida_FernandaMolina_21668044 {
 
@@ -31,8 +31,8 @@ public class MenuPartida_FernandaMolina_21668044 {
      */
     public void iniciarJuego() {
         listados.listarMazos();
-        int idMazo1 = lector.leerEntero("id mazo del jugador 1: ");
-        int idMazo2 = lector.leerEntero("id mazo del jugador 2: ");
+        int idMazo1 = lector.leerEntero("Id mazo del jugador 1: ");
+        int idMazo2 = lector.leerEntero("Id mazo del jugador 2: ");
         Mazo_FernandaMolina_21668044 mazo1 = listados.buscarMazoPorId(idMazo1);
         Mazo_FernandaMolina_21668044 mazo2 = listados.buscarMazoPorId(idMazo2);
         if (mazo1 == null || mazo2 == null) {
@@ -132,7 +132,7 @@ public class MenuPartida_FernandaMolina_21668044 {
      * finaliza el turno del jugador actual, actualizando la visualizacion entre jugadores
      */
     public void pasarTurno() {
-        if (juegoActual == null) {System.out.println("No hay un juego iniciado");
+        if (juegoActual == null) {System.out.println("No hay un juego iniciado...");
             return;}
 
         juegoActual.pasarTurno();
@@ -164,7 +164,7 @@ public class MenuPartida_FernandaMolina_21668044 {
      * energia. Imprime texto dependiendo el accionar
      */
     public void usarCartaEnergia() {
-        if (juegoActual == null) {System.out.println("No hay un juego iniciado"); return;}
+        if (juegoActual == null) {System.out.println("No hay un juego iniciado."); return;}
 
         if (juegoActual.EnergiaUsadaEsteTurno()) { System.out.println("Ya usaste una energia este turno."); return;}
 
@@ -261,10 +261,75 @@ public class MenuPartida_FernandaMolina_21668044 {
 
         boolean sipp = juegoActual.evolucionar(cartaEvolucion, destino);
         if (sipp) {
-        System.out.println(destino.getCarta().getNombre() + " evoluciono exitosamente!");
+        System.out.println("¡" + destino.getCarta().getNombre() + " evoluciono exitosamente!");
         mostrarJuego();
         } else {
             System.out.println("No se pudo evolucionar (verifica las cartas y que lleve al menos un turno en juego).");
         }
     }
+
+    /**
+     * valida que solo se utilice 1 carta de partidario por turno e imprime mensaje si es posible o no usarla
+     * Busca la carta en el mazo del jugador, le pide elegir el pokemon destino al que ira el efecto si aplica,
+     * le imprime si se utilizo correctamente.
+     */
+    public void usarCartaEntrenador() {
+        if (juegoActual == null) {System.out.println("No hay un juego iniciado"); return;}
+
+        List<Carta_FernandaMolina_21668044> mano = juegoActual.getJugadorActual().getMano();
+        List<CartaEntrenador_FernandaMolina_21668044> entrenadores = new ArrayList<>();
+        System.out.println("--- Cartas de entrenador en mano del " + juegoActual.getJugadorActual().getNombre() + " ---");
+
+        for (Carta_FernandaMolina_21668044 carta : mano) {
+            if (carta instanceof CartaEntrenador_FernandaMolina_21668044) {
+                CartaEntrenador_FernandaMolina_21668044 entrenador = (CartaEntrenador_FernandaMolina_21668044) carta;
+                entrenadores.add(entrenador);
+                System.out.println(entrenador.getId() + " - " + entrenador + " (" + entrenador.getTipo() + ")");
+            }}
+        if (entrenadores.isEmpty()) {
+            System.out.println("No tienes cartas de entrenador en tu mano"); return;
+        }
+
+        int id = lector.leerEntero("Id de la carta de entrenador a usar: ");
+        CartaEntrenador_FernandaMolina_21668044 elegida = null;
+        for (CartaEntrenador_FernandaMolina_21668044 e : entrenadores) {
+            if (e.getId() == id) { elegida = e; break; }
+        }
+        if (elegida == null) {
+            System.out.println("Esa carta no es un entrenador (o no esta en tu mano)"); return;
+        }
+
+        //Efecto que necesite pokemon
+        CartaEnJuego_FernandaMolina_21668044 activo = juegoActual.getJugadorActual().getActivo();
+        List<CartaEnJuego_FernandaMolina_21668044> banca = juegoActual.getJugadorActual().getBanca();
+        System.out.println("--- Pokemon en juego ---");
+        if (activo != null) {
+            System.out.println(activo.getId() + " - " + activo.getCarta().getNombre() + " (activo)");
+        }
+        for (CartaEnJuego_FernandaMolina_21668044 pokemon : banca) { System.out.println(pokemon.getId() + " - " + pokemon.getCarta().getNombre() + " (banca)");
+        }
+        int idObjetivo = lector.leerEntero("Id de pokemon objetivo (-1 si la carta no necesita pokemon): ");
+        List<Object> argsExtras = new ArrayList<>();
+        if (idObjetivo != -1) {
+            CartaEnJuego_FernandaMolina_21668044 objetivo = null;
+
+            if (activo != null && activo.getId() == idObjetivo) {
+                objetivo = activo;
+            } else {
+                for (CartaEnJuego_FernandaMolina_21668044 pokemon : banca) {
+                    if (pokemon.getId() == idObjetivo) {
+                        objetivo = pokemon;
+                        break; }}}
+            if (objetivo != null) { argsExtras.add(objetivo);
+            }
+        }
+
+        boolean sipp = juegoActual.usarCartaEntrenador(elegida, argsExtras);
+
+        if (sipp) {System.out.println("Usaste " + elegida.getNombre() + ".");
+            mostrarJuego();
+        } else {
+            System.out.println("No se pudo usar esa carta (ya jugaste un partidario este turno).");}}
+
+
 }
