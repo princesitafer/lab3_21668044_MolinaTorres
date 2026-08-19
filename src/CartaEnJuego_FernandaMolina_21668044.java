@@ -18,6 +18,7 @@ public class CartaEnJuego_FernandaMolina_21668044 {
     private int danoAcumulado;
     private EstadoPokemon_FernandaMolina_21668044 estado;
     private int turnosEnJuego;
+    private boolean habilidadEsteTurno;
 
 
     /**
@@ -33,6 +34,7 @@ public class CartaEnJuego_FernandaMolina_21668044 {
         this.danoAcumulado = 0;
         this.estado = EstadoPokemon_FernandaMolina_21668044.normal;
         this.turnosEnJuego = 0;
+        this.habilidadEsteTurno = false;
     }
     public int getId() {
         return id;}
@@ -57,6 +59,10 @@ public class CartaEnJuego_FernandaMolina_21668044 {
 
     public int getPsActual() {
         return carta.getPs() - danoAcumulado;}
+
+    //flags para ayudar en usarHabilidadPokemon
+    public boolean isHabilidadEsteTurno() {return habilidadEsteTurno;}
+    public void marcaHabilidadUsada() {habilidadEsteTurno = true;}
 
 
     /**

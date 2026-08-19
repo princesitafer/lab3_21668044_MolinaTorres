@@ -386,4 +386,28 @@ public class Juego_FernandaMolina_21668044 {
         carta.getEfecto().ejecutar(this, argsExtras);
         accionTurno = true;
         return true; }
+
+    /**
+     * Metodo el cual revisa la validez de usar una habilidad de un pokemon en juego(puede estar activo
+     * o en banca) y la cual aplica un efecto
+     * @param pokemon pokemon el cual posee la habilidad(es)
+     * @param argsAdicionales argumentos adicionales (efecto)
+     * @return true en caso de que sea valido aplicar la habilidad, en caso contrario es falso
+     */
+    public boolean usarHabilidadPokemon(CartaEnJuego_FernandaMolina_21668044 pokemon, List<Object> argsAdicionales) {
+        if (pokemon == null) {return false;}
+
+        boolean esActivo = pokemon == jugadorActual.getActivo();
+        boolean esDeBanca = jugadorActual.getBanca().contains(pokemon);
+        if (!esActivo && !esDeBanca) {return false;}
+
+        Ataque_FernandaMolina_21668044 habilidad = pokemon.getCarta().getHabilidad();
+        if (habilidad == null) {return false;}
+        if (pokemon.isHabilidadEsteTurno()) {return false;}
+
+        habilidad.getEfecto().ejecutar(this, argsAdicionales);
+        pokemon.marcaHabilidadUsada();
+        accionTurno = true;
+        return true;
+    }
 }

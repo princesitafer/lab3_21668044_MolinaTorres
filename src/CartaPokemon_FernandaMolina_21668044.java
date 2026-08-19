@@ -75,6 +75,10 @@ import java.util.List;
             return esEX;
         }
 
+        public Ataque_FernandaMolina_21668044 getHabilidad() { return habilidad;}
+
+        public List<Ataque_FernandaMolina_21668044> getAtaques() { return ataques;}
+
     /**
      * Pertenencia, indica si el pokemon es basico. O sea no tiene una pre-evolucion.
      * Se utiliza para ver si un mazo es valido (debe contener almenos 1 pokemon basico) y

@@ -331,5 +331,24 @@ public class MenuPartida_FernandaMolina_21668044 {
         } else {
             System.out.println("No se pudo usar esa carta (ya jugaste un partidario este turno).");}}
 
+    /**
+     *  Metodo el cual lee la habilidad que el jugador quiere usar respecto a su pokemon elegido.
+     *  en caso de ser valido o invalido imprime ciertos mensajes en la consola para actualizar
+     *  al jugador acerca de su jugada
+     */
+    /**public void usarHabilidadPokemon() {
+     * if (juegoActual == null) {System.out.println("No hay un juego iniciado"); return;}
+     *
+     *         CartaEnJuego_FernandaMolina_21668044 activo = juegoActual.getJugadorActual().getActivo();
+     *         List<CartaEnJuego_FernandaMolina_21668044> banca = juegoActual.getJugadorActual().getBanca();
+     *
+     *         System.out.println("--- Pokemon con habilidad del " + juegoActual.getJugadorActual().getNombre() + " ---");
+     *         List<CartaEnJuego_FernandaMolina_21668044> disponibles = new ArrayList<>();
+     *         if (activo != null && activo.getCarta().getHabilidad() != null) {
+     *             disponibles.add(activo);
+     *             System.out.println();}
+     *
+     */
+
 
 }
