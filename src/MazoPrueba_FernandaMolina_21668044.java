@@ -47,6 +47,32 @@ public class MazoPrueba_FernandaMolina_21668044 {
         costoPsicorayo.add(new Ataque_FernandaMolina_21668044.Costo(2, "Psiquica"));
         Ataque_FernandaMolina_21668044 psicorayo = new Ataque_FernandaMolina_21668044(costoPsicorayo, "Psicorayo", "El mentalista D:", 60, new EfectoNoefect_FernandaMolina_21668044());
 
+
+        //HABILIDADES
+
+        Ataque_FernandaMolina_21668044 hipnosis = new Ataque_FernandaMolina_21668044( new ArrayList<>(), "Hipnosis", "Duerme al pokemon objetivo", 0, new EfectoAplicarEstado_FernandaMolina_21668044(EstadoPokemon_FernandaMolina_21668044.dormido));
+        Ataque_FernandaMolina_21668044 paralizar = new Ataque_FernandaMolina_21668044( new ArrayList<>(), "Paralizar", "Paraliza al pokemon objetivo", 0, new EfectoAplicarEstado_FernandaMolina_21668044(EstadoPokemon_FernandaMolina_21668044.paralizado));
+        Ataque_FernandaMolina_21668044 envenenar = new Ataque_FernandaMolina_21668044( new ArrayList<>(), "Envenenar", "Envenena al pokemon objetivo", 0, new EfectoAplicarEstado_FernandaMolina_21668044(EstadoPokemon_FernandaMolina_21668044.envenenado));
+
+        // MAGNETON
+        List<Ataque_FernandaMolina_21668044> ataquesMagneton = new ArrayList<>();
+        ataquesMagneton.add(rayo);
+        CartaPokemon_FernandaMolina_21668044 magneton = new CartaPokemon_FernandaMolina_21668044("Base", 82, "Magneton", null, 70, "Rayo", "Lucha", null, 1, false, paralizar, ataquesMagneton);
+
+        // CHARIZARD ED
+        List<Ataque_FernandaMolina_21668044> ataquesCharizard = new ArrayList<>();
+        ataquesCharizard.add(lanzallamas);
+        CartaPokemon_FernandaMolina_21668044 charizardEX = new CartaPokemon_FernandaMolina_21668044("Base", 6, "Charizard EX", "Charmeleon", 150, "Fuego", "Agua", null, 2, true, null, ataquesCharizard);
+
+        //DROWSE
+        List<Ataque_FernandaMolina_21668044> ataquesDrowzee = new ArrayList<>();
+        ataquesDrowzee.add(confusion);
+        CartaPokemon_FernandaMolina_21668044 drowzee = new CartaPokemon_FernandaMolina_21668044("Base", 98, "Drowzee", null, 70, "Psiquica", "Oscura", null, 1, false, hipnosis, ataquesDrowzee);
+
+        //BLASTOIS EX
+        List<Ataque_FernandaMolina_21668044> ataquesBlastoise = new ArrayList<>();
+        ataquesBlastoise.add(hidrobomba);
+        CartaPokemon_FernandaMolina_21668044 blastoiseEX = new CartaPokemon_FernandaMolina_21668044("Base", 9, "Blastoise EX", "Wartortle", 150, "Agua", "Rayo", null, 2, true, null, ataquesBlastoise);
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         // cartas mazo 1
@@ -116,11 +142,19 @@ public class MazoPrueba_FernandaMolina_21668044 {
         cartasMazo1.add(profesorOak);
         cartasMazo1.add(profesorOak);
 
-        // 16energia rayo
-        cartasMazo1.add(energiaRayo);
-        cartasMazo1.add(energiaRayo);
-        cartasMazo1.add(energiaRayo);
-        cartasMazo1.add(energiaRayo);
+        //4magneton
+        cartasMazo1.add(magneton);
+        cartasMazo1.add(magneton);
+        cartasMazo1.add(magneton);
+        cartasMazo1.add(magneton);
+
+        //4charizard ex
+        cartasMazo1.add(charizardEX);
+        cartasMazo1.add(charizardEX);
+        cartasMazo1.add(charizardEX);
+        cartasMazo1.add(charizardEX);
+
+        // 12energia rayo
         cartasMazo1.add(energiaRayo);
         cartasMazo1.add(energiaRayo);
         cartasMazo1.add(energiaRayo);
@@ -134,11 +168,7 @@ public class MazoPrueba_FernandaMolina_21668044 {
         cartasMazo1.add(energiaRayo);
         cartasMazo1.add(energiaRayo);
 
-        // 16 energia fuego
-        cartasMazo1.add(energiaFuego);
-        cartasMazo1.add(energiaFuego);
-        cartasMazo1.add(energiaFuego);
-        cartasMazo1.add(energiaFuego);
+        // 12 energia fuego
         cartasMazo1.add(energiaFuego);
         cartasMazo1.add(energiaFuego);
         cartasMazo1.add(energiaFuego);
@@ -224,11 +254,19 @@ public class MazoPrueba_FernandaMolina_21668044 {
         cartasMazo2.add(profesorOak);
         cartasMazo2.add(profesorOak);
 
-        // 16 Energia Agua
-        cartasMazo2.add(energiaAgua);
-        cartasMazo2.add(energiaAgua);
-        cartasMazo2.add(energiaAgua);
-        cartasMazo2.add(energiaAgua);
+        //drowze
+        cartasMazo2.add(drowzee);
+        cartasMazo2.add(drowzee);
+        cartasMazo2.add(drowzee);
+        cartasMazo2.add(drowzee);
+
+        //blastoise ex
+        cartasMazo2.add(blastoiseEX);
+        cartasMazo2.add(blastoiseEX);
+        cartasMazo2.add(blastoiseEX);
+        cartasMazo2.add(blastoiseEX);
+
+        // 12 Energia Agua
         cartasMazo2.add(energiaAgua);
         cartasMazo2.add(energiaAgua);
         cartasMazo2.add(energiaAgua);
@@ -242,11 +280,7 @@ public class MazoPrueba_FernandaMolina_21668044 {
         cartasMazo2.add(energiaAgua);
         cartasMazo2.add(energiaAgua);
 
-        // 16 Energia Psiquica
-        cartasMazo2.add(energiaPsiquica);
-        cartasMazo2.add(energiaPsiquica);
-        cartasMazo2.add(energiaPsiquica);
-        cartasMazo2.add(energiaPsiquica);
+        // 12 Energia Psiquica
         cartasMazo2.add(energiaPsiquica);
         cartasMazo2.add(energiaPsiquica);
         cartasMazo2.add(energiaPsiquica);

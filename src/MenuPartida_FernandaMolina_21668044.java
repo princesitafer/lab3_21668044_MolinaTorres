@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Controla las acciones de {@link Jugador_FernandaMolina_21668044} conectandolo con la
@@ -10,6 +11,7 @@ public class MenuPartida_FernandaMolina_21668044 {
     private final Listados_FernandaMolina_21668044 listados;
     private final EntradaPlayer_FernandaMolina_21668044 lector;
     private Juego_FernandaMolina_21668044 juegoActual;
+    private boolean modoVersusCPU;
 
     /**
      * Inicia el menu de la partida
@@ -20,6 +22,7 @@ public class MenuPartida_FernandaMolina_21668044 {
         this.listados = listados;
         this.lector = lector;
         this.juegoActual = null;
+        this.modoVersusCPU = false;
     }
 
     public boolean juegoIniciado() {
@@ -41,6 +44,7 @@ public class MenuPartida_FernandaMolina_21668044 {
         }
 
         juegoActual = Juego_FernandaMolina_21668044.iniciar(mazo1, mazo2);
+        ejecutarTurnoCPU();
         System.out.println("Juego iniciado, comienza el" + juegoActual.getJugadorActual().getNombre() + ".");
         mostrarJuego();
     }
@@ -50,6 +54,7 @@ public class MenuPartida_FernandaMolina_21668044 {
      */
     public void iniciarJuegoPrueba() {
         juegoActual = MazoPrueba_FernandaMolina_21668044.crear2mazos(listados);
+        ejecutarTurnoCPU();
         System.out.println("Juego de prueba iniciado. comienza el " + juegoActual.getJugadorActual().getNombre() + ".");
         mostrarJuego();
     }
@@ -138,6 +143,7 @@ public class MenuPartida_FernandaMolina_21668044 {
         juegoActual.pasarTurno();
         System.out.println("Turno pasado. Ahora es el turno del " + juegoActual.getJugadorActual().getNombre() + ".");
         mostrarJuego();
+        ejecutarTurnoCPU();
     }
 
     /**
@@ -151,7 +157,12 @@ public class MenuPartida_FernandaMolina_21668044 {
             System.out.println("No hay un juego iniciado");return;}
 
         Carta_FernandaMolina_21668044 carta = juegoActual.robaCarta();
-        if (juegoActual.Terminado()) { System.out.println(juegoActual.getMensajeFinal()); mostrarJuego(); return;}
+        if (juegoActual.Terminado()) {
+            System.out.println("------------------------------");
+            System.out.println(juegoActual.getMensajeFinal());
+            System.out.println("------------------------------");
+            juegoActual = null;
+            return;}
 
         if (carta == null) {System.out.println("Ya hiciste una accion en este turno, no puedes robar."); return;}
 
@@ -284,7 +295,7 @@ public class MenuPartida_FernandaMolina_21668044 {
             if (carta instanceof CartaEntrenador_FernandaMolina_21668044) {
                 CartaEntrenador_FernandaMolina_21668044 entrenador = (CartaEntrenador_FernandaMolina_21668044) carta;
                 entrenadores.add(entrenador);
-                System.out.println(entrenador.getId() + " - " + entrenador + " (" + entrenador.getTipo() + ")");
+                System.out.println(entrenador.getId() + " - " + entrenador + " (" + entrenador.getTipo() + ") " + " (" + entrenador.getTexto() + " )" );
             }}
         if (entrenadores.isEmpty()) {
             System.out.println("No tienes cartas de entrenador en tu mano"); return;
@@ -336,19 +347,216 @@ public class MenuPartida_FernandaMolina_21668044 {
      *  en caso de ser valido o invalido imprime ciertos mensajes en la consola para actualizar
      *  al jugador acerca de su jugada
      */
-    /**public void usarHabilidadPokemon() {
-     * if (juegoActual == null) {System.out.println("No hay un juego iniciado"); return;}
-     *
-     *         CartaEnJuego_FernandaMolina_21668044 activo = juegoActual.getJugadorActual().getActivo();
-     *         List<CartaEnJuego_FernandaMolina_21668044> banca = juegoActual.getJugadorActual().getBanca();
-     *
-     *         System.out.println("--- Pokemon con habilidad del " + juegoActual.getJugadorActual().getNombre() + " ---");
-     *         List<CartaEnJuego_FernandaMolina_21668044> disponibles = new ArrayList<>();
-     *         if (activo != null && activo.getCarta().getHabilidad() != null) {
-     *             disponibles.add(activo);
-     *             System.out.println();}
-     *
-     */
+    public void usarHabilidadPokemon() {
+      if (juegoActual == null) {System.out.println("No hay un juego iniciado"); return;}
 
+              CartaEnJuego_FernandaMolina_21668044 activo = juegoActual.getJugadorActual().getActivo();
+             List<CartaEnJuego_FernandaMolina_21668044> banca = juegoActual.getJugadorActual().getBanca();
+
+              System.out.println("--- Pokemon con habilidad del " + juegoActual.getJugadorActual().getNombre() + " ---");
+              List<CartaEnJuego_FernandaMolina_21668044> disponibles = new ArrayList<>();
+              if (activo != null && activo.getCarta().getHabilidad() != null) {
+                  disponibles.add(activo);
+                  System.out.println(activo.getId() + " - " + activo.getCarta().getNombre()
+                          + " (activo) - habilidad: " + activo.getCarta().getHabilidad().getNombre()
+                          + (activo.isHabilidadEsteTurno() ? " [ya usada este turno]" : ""));
+              }
+        for (CartaEnJuego_FernandaMolina_21668044 pokemon : banca) {
+            if (pokemon.getCarta().getHabilidad() != null) {
+                disponibles.add(pokemon);
+                System.out.println(pokemon.getId() + " - " + pokemon.getCarta().getNombre()
+                        + " (banca) - habilidad: " + pokemon.getCarta().getHabilidad().getNombre()
+                        + (pokemon.isHabilidadEsteTurno() ? " [ya usada este turno]" : ""));}}
+
+        if (disponibles.isEmpty()) {
+            System.out.println("Ninguno de tus pokemon en juego tiene habilidad"); return; }
+
+        int idPokemon = lector.leerEntero("id del pokemon con habilidad a usar: ");
+        CartaEnJuego_FernandaMolina_21668044 elegido = null;
+        for (CartaEnJuego_FernandaMolina_21668044 pokemon : disponibles) {
+            if (pokemon.getId() == idPokemon) {
+                elegido = pokemon; break;}}
+
+        if (elegido == null) { System.out.println("Ese pokemon no esta en juego o no tiene habilidad."); return;}
+
+        CartaEnJuego_FernandaMolina_21668044 objetivoRival = juegoActual.getRival().getActivo();
+        List<Object> argsExtras = new ArrayList<>();
+        if (objetivoRival != null) {
+            argsExtras.add(objetivoRival);
+        } else {
+            System.out.println("El rival no tiene un pokemon activo al cual afectar."); return;}
+
+        boolean sipp = juegoActual.usarHabilidadPokemon(elegido, argsExtras);
+        if (sipp) {
+            System.out.println(elegido.getCarta().getNombre() + " uso su habilidad.");
+            mostrarJuego();
+        } else {
+            System.out.println("No se pudo usar la habilidad (ya se uso este turno con ese pokemon, o no tiene habilidad)");
+        }
+    }
+
+    /**
+     * Metodo el cual muestra los ataques disponibles del pokemon activo y le permite elegir cual usar en contra
+     * para danar al rival
+     */
+    public void usarAtaquePokemon() {
+        if (juegoActual == null) {System.out.println("No hay un juego iniciado"); return;}
+
+        CartaEnJuego_FernandaMolina_21668044 activo = juegoActual.getJugadorActual().getActivo();
+        if (activo == null) {System.out.println("No tienes un pokemon activo."); return;}
+
+        CartaEnJuego_FernandaMolina_21668044 defensor = juegoActual.getRival().getActivo();
+        if (defensor == null) {System.out.println("El rival no tiene un pokemon activo al cual atacar."); return;}
+
+        List<Ataque_FernandaMolina_21668044> ataques = activo.getCarta().getAtaques();
+        if (ataques.isEmpty()) { System.out.println("Tu pokemon activo no tiene ataques."); return;}
+
+        System.out.println("--- Ataques del " + activo.getCarta().getNombre() + " ---");
+        for (Ataque_FernandaMolina_21668044 ataque : ataques) {
+            System.out.println(ataque.getId() + " - " + ataque + " " + ataque.getCosto());
+        }
+
+        int idAtaque = lector.leerEntero("Id del ataque a usar: ");
+        Ataque_FernandaMolina_21668044 elegido = null;
+        for (Ataque_FernandaMolina_21668044 ataque : ataques) {
+            if (ataque.getId() == idAtaque) {elegido = ataque; break;}}
+
+        if (elegido == null) {System.out.println("Ese ataque no pertenece a tu pokemon activo."); return;}
+
+        boolean sipp = juegoActual.atacar(elegido);
+        if (sipp) {
+            if (juegoActual.Terminado()) {
+                System.out.println("------------------------------");
+                System.out.println(juegoActual.getMensajeFinal());
+                System.out.println("------------------------------");
+                juegoActual = null;
+            } else {
+                mostrarJuego();
+                ejecutarTurnoCPU();}}
+        else { System.out.println("No se pudo atacar (verifica tu energia disponible o si tu pokemon puede actuar)");}
+    }
+
+    /**
+     * Toggle, funciona como interruptor para activar o desactivar el modo versus cpu.
+     * Siendo la CPU el jugador 2.
+     */
+    public void ModoVersusCPU() {
+        modoVersusCPU = !modoVersusCPU;
+        System.out.println("Modo Versus CPU " + (modoVersusCPU ? "activado." : "desactivado.") );
+        ejecutarTurnoCPU();
+    }
+
+    /**
+     * En caso de activar el modo versus CPU y sea el turno, debe cumplir con robar si puede, jugar
+     * pokemon en basica, unir energia y atacar siempre que sea posible
+     */
+    private void ejecutarTurnoCPU() {
+        if (!modoVersusCPU || juegoActual == null || juegoActual.Terminado()) return;
+        if (juegoActual.getJugadorActual() != juegoActual.getJugador2()) return;
+
+        int seguridad = 0;
+        while (juegoActual != null && !juegoActual.Terminado() && juegoActual.getJugadorActual() == juegoActual.getJugador2() && seguridad < 10) {
+            seguridad++;
+            System.out.println("--- Turno de la CPU (" + juegoActual.getJugadorActual().getNombre() + ") ---");
+
+            //primera accion robar carta
+            juegoActual.robaCarta();
+            if (revisarFinDePartidaCPU()) return;
+
+            //jugar pokemon basico
+            jugarBasicosCPU();
+
+            //unir energia
+            unirEnergiaCPU();
+
+            //atacar si puede osino pasa turno
+            boolean ataco = intentarAtacarCPU();
+            if (revisarFinDePartidaCPU()) return;
+
+            if (!ataco) {juegoActual.pasarTurno();}}
+
+        if (juegoActual != null) {mostrarJuego();}
+    }
+
+    /**
+     * Metodo para que la CPU pueda jugar los pokemon basicos que tenga en mano siempre y cuando haya espacio
+     * Puede elegir a pokemon de la banca como activos
+     */
+    private void jugarBasicosCPU() {
+        Jugador_FernandaMolina_21668044 jugador = juegoActual.getJugadorActual();
+
+        List<Carta_FernandaMolina_21668044> mano = new ArrayList<>(jugador.getMano());
+        for (Carta_FernandaMolina_21668044 carta : mano) {
+            if (carta instanceof CartaPokemon_FernandaMolina_21668044) {
+                CartaPokemon_FernandaMolina_21668044 pokemon = (CartaPokemon_FernandaMolina_21668044) carta;
+                if (pokemon.esBasico()) {juegoActual.jugarABanca(pokemon);}}}
+
+        if (jugador.getActivo() == null && !jugador.getBanca().isEmpty()) {juegoActual.cambiarPokemonActivo(jugador.getBanca().get(0));}
+    }
+
+
+    /**
+     * Metodo para que la cpu asigne una energia de la mano (random) a un pokemon random que este en juego
+     * (banco o activo) respetando el limite de 1 por turno
+     */
+    private void unirEnergiaCPU() {
+        if (juegoActual.EnergiaUsadaEsteTurno()) return;
+
+        Jugador_FernandaMolina_21668044 jugador = juegoActual.getJugadorActual();
+        List<CartaEnergia_FernandaMolina_21668044> energias = new ArrayList<>();
+        for (Carta_FernandaMolina_21668044 carta : jugador.getMano()) {
+            if (carta instanceof CartaEnergia_FernandaMolina_21668044) {energias.add((CartaEnergia_FernandaMolina_21668044) carta);}
+        }
+
+        if (energias.isEmpty()) return;
+
+        List<CartaEnJuego_FernandaMolina_21668044> destinos = new ArrayList<>();
+        if (jugador.getActivo() != null) destinos.add(jugador.getActivo());
+        destinos.addAll(jugador.getBanca());
+        if (destinos.isEmpty()) return;
+
+        Random random = new Random();
+        CartaEnergia_FernandaMolina_21668044 energiaElegida = energias.get(random.nextInt(energias.size()));
+        CartaEnJuego_FernandaMolina_21668044 destino = destinos.get(random.nextInt(destinos.size()));
+        juegoActual.usarCartaEnergia(energiaElegida, destino);
+    }
+
+
+    /**
+     * Metodo por cual la CPU intenta atacar con el activo posible, eligiendo un ataque a la azar
+     * para que se accione el ataque debe cumplir con los costos
+     * @return true si se realiza el ataque, caso contrario falso
+     */
+    private boolean intentarAtacarCPU() {
+        Jugador_FernandaMolina_21668044 jugador = juegoActual.getJugadorActual();
+        CartaEnJuego_FernandaMolina_21668044 activo = jugador.getActivo();
+        if (activo == null || !activo.puedeActuar()) return false;
+        if (juegoActual.getRival().getActivo() == null) return false;
+
+        List<Ataque_FernandaMolina_21668044> pagables = new ArrayList<>();
+        for (Ataque_FernandaMolina_21668044 ataque : activo.getCarta().getAtaques()) {
+            if (activo.puedeCosto(ataque.getCosto())) {
+                pagables.add(ataque);}}
+
+        if (pagables.isEmpty()) return false;
+
+        Ataque_FernandaMolina_21668044 elegido = pagables.get(new Random().nextInt(pagables.size()));
+        return juegoActual.atacar(elegido);
+    }
+
+    /**
+     * Revisa si la partida contra la CPU termina, y en ese caso se imprime el mensaje final que ocurre por
+     * una victoria
+     * @return true si la partida termino
+     */
+    private boolean revisarFinDePartidaCPU() {
+        if (juegoActual != null && juegoActual.Terminado()) {
+            System.out.println("-----------------------------");
+            System.out.println(juegoActual.getMensajeFinal());
+            System.out.println("-----------------------------");
+            juegoActual = null;
+            return true;}
+
+        return false;}
 
 }

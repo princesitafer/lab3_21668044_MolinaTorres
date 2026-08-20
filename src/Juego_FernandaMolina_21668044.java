@@ -2,6 +2,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.ArrayList;
 
 /**
  * Representa la partida. Se encarga de verificar acciones, modificar a los jugadores y
@@ -64,6 +65,9 @@ public class Juego_FernandaMolina_21668044 {
         partidarioUsadoEsteTurno = false;
         cartaRobadaEsteTurno = false;
         accionTurno = false;
+
+        intentarCurar(jugador1);
+        intentarCurar(jugador2);
 
         if (jugadorActual.getActivo() != null) {
             jugadorActual.getActivo().seguirTurno();
@@ -269,6 +273,7 @@ public class Juego_FernandaMolina_21668044 {
 
         CartaEnJuego_FernandaMolina_21668044 activoActual = jugadorActual.getActivo();
         if (activoActual != null) {
+            if (!activoActual.puedeActuar()) {return false;} //si esta dormido o paralizado no puede retirarse
             int costoRetirada = activoActual.getCarta().getCostoRetirada();
             if (activoActual.getEnergias().size() < costoRetirada) {
                 return false;}
@@ -410,4 +415,117 @@ public class Juego_FernandaMolina_21668044 {
         accionTurno = true;
         return true;
     }
+
+    /**
+     * Metodo el cual aplica los efectos al finalizar el turno (aplica dano a un pokemon envenenado)
+     * Si el dano derriba al pokemon, debe llevarlo al descarte y tomar acciones posteriores (tomar un premio,
+     * revisar condiciones de victoria)
+     * @param jugador jugador que tiene el pokemon activo con un estado diferente al normal
+     */
+    private void aplicarEfectosTurno(Jugador_FernandaMolina_21668044 jugador) {
+        CartaEnJuego_FernandaMolina_21668044 activo = jugador.getActivo();
+        if (activo == null) {return;}
+
+        if (activo.getEstado() == EstadoPokemon_FernandaMolina_21668044.envenenado) {
+            activo.aplicaDano(10);
+            System.out.println(activo.getCarta().getNombre() + " sufre 10 de dano por veneno.");
+
+            if (activo.getPsActual() <= 0) {manejaPokeDerribado(jugador, activo);}}}
+
+    /**
+     * Metodo para pokemon dormidos y paralizados. En el cual muestra y ayuda visualmente
+     * a los jugadores acerca de si se curan/despiertan de su estado.
+     * @param jugador jugador el cual tiene un pokemon activo con un estado alterado
+     */
+    private void aplicarEfectosInicioTurno(Jugador_FernandaMolina_21668044 jugador) {
+        CartaEnJuego_FernandaMolina_21668044 activo = jugador.getActivo();
+        if (activo == null) {return;}
+
+        if (activo.getEstado() == EstadoPokemon_FernandaMolina_21668044.paralizado) {
+            activo.cambiarEstado(EstadoPokemon_FernandaMolina_21668044.normal);
+            System.out.println(activo.getCarta().getNombre() + " ya no esta paralizado.");
+        } else if (activo.getEstado() == EstadoPokemon_FernandaMolina_21668044.dormido) {
+
+            if (new Random().nextBoolean()) {
+                activo.cambiarEstado(EstadoPokemon_FernandaMolina_21668044.normal);
+                System.out.println(activo.getCarta().getNombre() + " se ha despertado!");
+
+            } else {System.out.println(activo.getCarta().getNombre() + " sigue dormido.");}}}
+
+    /**
+     * Metodo que como dice su nombre, maneja el derribo de un pokemon, lo saca del juego y lo manda al descarte a el y sus
+     * energias y le da los respectivos premios al rival
+     * Checa condiciones de victoria
+     * @param jugadorAfectado el jugador dueno del pokemon derribado
+     * @param pokemon pokemon derribado
+     */
+    private void manejaPokeDerribado(Jugador_FernandaMolina_21668044 jugadorAfectado, CartaEnJuego_FernandaMolina_21668044 pokemon) {
+        Jugador_FernandaMolina_21668044 rival = jugadorAfectado == jugador1 ? jugador2 : jugador1;
+
+        System.out.println("El" + pokemon.getCarta().getNombre() + " del " + jugadorAfectado.getNombre() + " fue derribado");
+
+        jugadorAfectado.agregarADescarte(pokemon.getCarta());
+        for (CartaEnergia_FernandaMolina_21668044 energia : pokemon.getEnergias()) { jugadorAfectado.agregarADescarte(energia);}
+
+        if (pokemon == jugadorAfectado.getActivo()) { jugadorAfectado.setActivo(null);}
+        else { jugadorAfectado.quitarDeBanca(pokemon);}
+
+        int cantidadPremios = pokemon.getCarta().esEX() ? 2 : 1; rival.tomarPremios(cantidadPremios);
+
+        if (rival.getPremios().isEmpty()) { terminarJuego(rival.getNombre() + " ha ganado, se quedo sin premios por retirar");return;}
+
+        if (jugadorAfectado.getActivo() == null && jugadorAfectado.getBanca().isEmpty()) {
+            terminarJuego(rival.getNombre() + " ha ganado " + jugadorAfectado.getNombre() + " se quedo sin pokemon en juego");}
+    }
+
+    /**
+     * ejecuta ataque del pokemon activo hacia el pokemon activo del rival. Debe verificar si puede actuar
+     * debido a su estado y que el ataque le pertenezca y pueda costearlo.
+     * Si es debilidad se duplica el dano, si es resistencia es -30 puntos.
+     * @param ataque ataque a utilizar
+     * @return true si el ataque se realiza, false caso contrario
+     */
+    public boolean atacar(Ataque_FernandaMolina_21668044 ataque) {
+        CartaEnJuego_FernandaMolina_21668044 atacante = jugadorActual.getActivo();
+        CartaEnJuego_FernandaMolina_21668044 defensor = getRival().getActivo();
+
+        if (atacante == null || defensor == null || ataque == null) {return false;}
+        if (!atacante.getCarta().getAtaques().contains(ataque)) {return false;}
+        if (!atacante.puedeActuar()) {return false;}
+        if (!atacante.puedeCosto(ataque.getCosto())) {return false;}
+
+        int dano = ataque.getDano();
+        String tipoAtacante = atacante.getCarta().getTipo();
+        String debilidadDefensor = defensor.getCarta().getDebilidad();
+        String resistenciaDefensor = defensor.getCarta().getResistencia();
+
+        if (tipoAtacante.equals(debilidadDefensor)) {dano *= 2;}
+        if (tipoAtacante.equals(resistenciaDefensor)) {dano -= 30;}
+        if (dano < 0) {dano = 0;}
+
+        defensor.aplicaDano(dano);
+        System.out.println(atacante.getCarta().getNombre() + " uso " + ataque.getNombre() + "y le hizo " + dano + " de dano a " + defensor.getCarta().getNombre() + ".");
+
+        if (ataque.getEfecto() != null) {
+            List<Object> args = new ArrayList<>();
+            args.add(defensor);
+            ataque.getEfecto().ejecutar(this, args);}
+
+        accionTurno = true;
+
+        if (defensor.getPsActual() <= 0) {manejaPokeDerribado(getRival(), defensor);}
+
+        if (!terminado) {pasarTurno();}
+        return true;}
+
+
+    /**
+     * Metodo el cual luego de cada turno, intenta curar a un pokemon de su estado afectante
+     * El cual es de manera aleatoria hasta el 3er turno (donde debe curarse si o si)
+     * @param jugador jugador del pokemon con estado alterado
+     */
+    private void intentarCurar(Jugador_FernandaMolina_21668044 jugador) {
+        CartaEnJuego_FernandaMolina_21668044 activo = jugador.getActivo();
+        if (activo != null) {activo.intentaCurarEstado();}}
+
 }

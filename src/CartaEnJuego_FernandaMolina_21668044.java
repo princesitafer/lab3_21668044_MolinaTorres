@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Representa la carta que el jugador esta jugando (puede ser activo o en banca)
@@ -19,6 +20,7 @@ public class CartaEnJuego_FernandaMolina_21668044 {
     private EstadoPokemon_FernandaMolina_21668044 estado;
     private int turnosEnJuego;
     private boolean habilidadEsteTurno;
+    private int turnoEstados;
 
 
     /**
@@ -35,6 +37,7 @@ public class CartaEnJuego_FernandaMolina_21668044 {
         this.estado = EstadoPokemon_FernandaMolina_21668044.normal;
         this.turnosEnJuego = 0;
         this.habilidadEsteTurno = false;
+        this.turnoEstados = 0;
     }
     public int getId() {
         return id;}
@@ -96,7 +99,9 @@ public class CartaEnJuego_FernandaMolina_21668044 {
      * Cambia el estado de un pokemon, esto se utiliza luego de ataques y habilidades
      * @param nuevoEstado estado nuevo a aplicar
      */
-    public void cambiarEstado(EstadoPokemon_FernandaMolina_21668044 nuevoEstado) { estado = nuevoEstado;}
+    public void cambiarEstado(EstadoPokemon_FernandaMolina_21668044 nuevoEstado) {
+        estado = nuevoEstado;
+        turnoEstados = 0;}
 
     /**
      * aumenta la cantidad de turnos que el pokemon lleva en juego,esto se utiliza cuando se
@@ -147,4 +152,27 @@ public class CartaEnJuego_FernandaMolina_21668044 {
     public void curar(int cantidad) {
         danoAcumulado = Math.max(0, danoAcumulado - cantidad);
     }
+
+    /**
+     * Verifica que el pokemon pueda actuar: atacar o retirarse debido a su estado
+     * Un pokemon al estar dormido o paralizado no pueden hacer nada mas que recibir dano
+     * @return true si puede actuar, falso caso contrario
+     */
+    public boolean puedeActuar() {
+        return estado != EstadoPokemon_FernandaMolina_21668044.dormido && estado != EstadoPokemon_FernandaMolina_21668044.paralizado;}
+
+    /**
+     * En cada cambio de turno en la partida, si el pokemon tiene un estado distinto al normal se tira una moneda para
+     * limpiarse el estado.
+     * En el caso de mala suerte y que lleve 3 turnos afectados, se cura si o si del estado.
+     */
+    public void intentaCurarEstado() {
+        if (estado == EstadoPokemon_FernandaMolina_21668044.normal) return;
+
+        turnoEstados++;
+        boolean seCura = new Random().nextBoolean();
+
+        if (seCura || turnoEstados >= 3) {
+            estado = EstadoPokemon_FernandaMolina_21668044.normal;
+            turnoEstados = 0;}}
 }

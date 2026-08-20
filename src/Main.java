@@ -22,6 +22,22 @@ public class Main {
         while (!salir) {
             mostrarMenu(partida);
             int opcion = lector.leerEntero("Ingresa tu opcion:");
+
+            //EVITA BUGS QUE CORROMPIAN EL JUEGO, COMO USAR LA OPCION 10 EN UN JUEGO YA INICIADO
+            boolean opcionValida;
+            if (partida.juegoIniciado()) {
+                opcionValida = (opcion == 9 || opcion == 11 || opcion == 12 || opcion == 13 || opcion == 14 ||
+                                opcion == 15 || opcion == 16 || opcion == 17 || opcion == 18 || opcion == 19
+                                || opcion == 20 || opcion == 0);
+            } else {
+                opcionValida = (opcion == 1 || opcion == 2 || opcion == 3 || opcion == 4 || opcion == 5
+                        || opcion == 6 || opcion == 7 || opcion == 8 || opcion == 9 || opcion == 10
+                        || opcion == 22 || opcion == 0);
+            }
+            if (!opcionValida) {
+                System.out.println("Opcion no disponible a estas alturas...");
+                continue;
+            }
             switch (opcion) {
                 case 1:
                     constructor.crearCartaEnergia();
@@ -74,11 +90,15 @@ public class Main {
                 case 17:
                     partida.usarCartaEntrenador();
                     break;
-                /**
-                 * case 18:
-                 *                     partida.evolucionarPokemon();
-                 *                     break;
-                 */
+                case 18:
+                    partida.usarHabilidadPokemon();
+                    break;
+                case 19:
+                    partida.usarAtaquePokemon();
+                    break;
+                case 20:
+                    partida.ModoVersusCPU();
+                    break;
                 case 0:
                     salir = true;
                     break;
@@ -154,6 +174,6 @@ public class Main {
         System.out.println("17. UsarCartaEntrenador");
         System.out.println("18. UsarHabilidadPokemon");
         System.out.println("19. UsarAtaquePokemon");
-        System.out.println("20. Deshacer jugada");
+        System.out.println("20. Activar/Desactivar modo Vs CPU");
         System.out.println("0. Salir");
     }}
